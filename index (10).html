@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DUE DATE — Specialty Coffee | الخبر</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Tajawal:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,300;1,300&display=swap" rel="stylesheet"/>
+<script>
+const CAFE_NAME = 'DUE DATE Coffee';
+// Access Key يُحفظ في localStorage حتى لا يُفقد عند التحديث
+let W3F_ACCESS_KEY = localStorage.getItem('w3f_key') || '';
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --espresso:#150c06;
+  --roast:#1f1008;
+  --mahogany:#2e1a0d;
+  --sienna:#6b3d1e;
+  --caramel:#b87333;
+  --gold:#d4a855;
+  --cream:#f5edd8;
+  --parchment:#faf4e8;
+  --white:#fffdf8;
+  --text-muted:rgba(245,237,216,0.55);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',sans-serif;background:var(--espresso);color:var(--cream);overflow-x:hidden;direction:rtl}
+
+/* ============ NAV ============ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 3rem;
+  background:rgba(21,12,6,0.92);
+  backdrop-filter:blur(16px);
+  border-bottom:0.5px solid rgba(212,168,85,0.18);
+  transition:padding 0.3s;
+}
+.nav-logo{text-decoration:none;display:flex;flex-direction:column;align-items:flex-end}
+.nav-logo-main{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:700;letter-spacing:0.18em;color:var(--gold);line-height:1}
+.nav-logo-sub{font-family:'Cormorant Garamond',serif;font-size:0.6rem;font-style:italic;letter-spacing:0.4em;color:var(--caramel);margin-top:1px}
+.nav-links{display:flex;gap:0.3rem;list-style:none}
+.nav-links a{
+  font-size:0.78rem;font-weight:500;letter-spacing:0.04em;
+  color:var(--cream);text-decoration:none;opacity:0.7;
+  padding:0.4rem 0.85rem;border-radius:2px;
+  transition:opacity 0.2s,color 0.2s,background 0.2s;
+}
+.nav-links a:hover,.nav-links a.active{opacity:1;color:var(--gold)}
+.nav-order{
+  font-size:0.72rem;font-weight:700;letter-spacing:0.12em;
+  color:var(--espresso);background:var(--gold);
+  padding:0.55rem 1.4rem;border-radius:2px;text-decoration:none;
+  transition:background 0.2s;
+}
+.nav-order:hover{background:var(--caramel)}
+.nav-toggle{display:none;background:none;border:none;color:var(--gold);font-size:1.5rem;cursor:pointer}
+.lang-switch{
+  font-size:0.72rem;font-weight:700;letter-spacing:0.1em;
+  color:var(--gold);background:transparent;
+  border:0.5px solid rgba(212,168,85,0.5);border-radius:2px;
+  padding:0.5rem 1rem;cursor:pointer;margin-inline-start:0.75rem;
+  transition:background 0.2s,color 0.2s;white-space:nowrap;
+}
+.lang-switch:hover{background:var(--gold);color:var(--espresso)}
+
+/* ============ PAGES ============ */
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+
+/* ============ HERO ============ */
+.hero{
+  min-height:100vh;position:relative;
+  display:flex;align-items:center;
+  overflow:hidden;
+  padding-top:80px;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse at 30% 50%, rgba(46,26,13,0.9) 0%, var(--espresso) 70%);
+}
+.hero-pattern{
+  position:absolute;inset:0;
+  background-image:repeating-linear-gradient(45deg,rgba(212,168,85,0.03) 0px,rgba(212,168,85,0.03) 1px,transparent 1px,transparent 40px);
+}
+.hero-content{position:relative;z-index:2;padding:4rem 3rem 4rem 6rem;max-width:620px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  font-size:0.68rem;letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--gold);border:0.5px solid rgba(212,168,85,0.4);
+  padding:0.4rem 1rem;border-radius:2px;margin-bottom:2rem;
+}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.hero-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3rem,6vw,5.5rem);
+  font-weight:700;line-height:0.95;
+  color:var(--white);margin-bottom:1rem;
+}
+.hero-title span{color:var(--gold);display:block}
+.hero-sub{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;font-style:italic;font-weight:300;
+  color:var(--caramel);margin:1.25rem 0 1.75rem;
+}
+.hero-desc{font-size:0.92rem;line-height:1.9;color:var(--text-muted);margin-bottom:2.5rem;max-width:440px}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-gold{
+  font-size:0.75rem;font-weight:700;letter-spacing:0.15em;
+  color:var(--espresso);background:var(--gold);
+  padding:0.9rem 2.2rem;border-radius:2px;text-decoration:none;
+  border:none;cursor:pointer;transition:background 0.2s,transform 0.15s;
+}
+.btn-gold:hover{background:var(--caramel);transform:translateY(-2px)}
+.btn-outline{
+  font-size:0.75rem;font-weight:500;letter-spacing:0.15em;
+  color:var(--cream);background:transparent;
+  padding:0.9rem 2rem;border-radius:2px;
+  border:0.5px solid rgba(245,237,216,0.35);text-decoration:none;
+  cursor:pointer;transition:border-color 0.2s,color 0.2s;
+}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.hero-right{
+  position:absolute;left:0;top:0;bottom:0;width:45%;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.hero-img-wrap{
+  width:100%;height:100%;
+  background:linear-gradient(135deg,#2e1a0d 0%,#1a0d04 100%);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.hero-img-wrap::after{
+  content:'';position:absolute;right:0;top:0;bottom:0;width:40%;
+  background:linear-gradient(to right,transparent,var(--espresso));
+}
+.coffee-art{font-size:8rem;opacity:0.15;filter:sepia(1);position:absolute}
+.hero-img-wrap img{width:100%;height:100%;object-fit:cover;opacity:0.85}
+
+/* MARQUEE */
+.marquee-bar{background:var(--gold);overflow:hidden;padding:0.7rem 0}
+.marquee-inner{display:flex;animation:marquee 25s linear infinite;width:max-content}
+.marquee-item{
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-size:0.95rem;
+  color:var(--espresso);padding:0 2rem;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:0.75rem;
+}
+.m-dot{width:4px;height:4px;border-radius:50%;background:var(--espresso);opacity:0.35;flex-shrink:0}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ============ SECTION BASE ============ */
+.section{padding:6rem 3rem}
+.section-alt{background:var(--roast)}
+.section-dark{background:var(--mahogany)}
+.section-header{text-align:center;margin-bottom:4rem}
+.section-eye{
+  font-size:0.65rem;letter-spacing:0.35em;text-transform:uppercase;
+  color:var(--caramel);margin-bottom:0.75rem;display:block;
+}
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,4vw,3rem);font-weight:500;
+  color:var(--white);line-height:1.15;margin-bottom:0.75rem;
+}
+.section-sub{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.05rem;font-style:italic;color:var(--caramel);
+}
+
+/* ============ FEATURED DRINKS ============ */
+.drinks-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:rgba(212,168,85,0.1)}
+.drink-card{
+  background:var(--roast);padding:2.25rem 1.75rem;
+  position:relative;overflow:hidden;cursor:pointer;
+  transition:background 0.25s;
+}
+.drink-card::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--gold);transition:width 0.3s}
+.drink-card:hover{background:var(--mahogany)}
+.drink-card:hover::after{width:100%}
+.drink-emoji{font-size:1.8rem;margin-bottom:1rem;display:block}
+.drink-name{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--white);margin-bottom:0.4rem}
+.drink-desc{font-size:0.8rem;line-height:1.7;color:var(--text-muted);margin-bottom:1rem}
+.drink-price{font-family:'Playfair Display',serif;font-size:1rem;color:var(--gold)}
+
+/* ============ ABOUT PAGE ============ */
+.about-hero{
+  min-height:60vh;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at center,#2e1a0d 0%,var(--espresso) 70%);
+  text-align:center;padding:8rem 3rem 4rem;
+}
+.about-hero-title{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,4.5rem);color:var(--white);margin-bottom:1rem}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;padding:5rem 5rem}
+.about-story-text p{font-size:0.92rem;line-height:1.95;color:var(--text-muted);margin-bottom:1.25rem}
+.about-story-text p:first-of-type{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-style:italic;color:var(--caramel);font-weight:300}
+.values-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2rem}
+.value-card{background:var(--mahogany);border:0.5px solid rgba(212,168,85,0.15);border-radius:3px;padding:1.5rem}
+.value-icon{font-size:1.5rem;margin-bottom:0.75rem;display:block}
+.value-title{font-family:'Playfair Display',serif;font-size:1rem;color:var(--gold);margin-bottom:0.4rem}
+.value-text{font-size:0.78rem;line-height:1.7;color:var(--text-muted)}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;padding:3rem 5rem;background:var(--roast);border-top:0.5px solid rgba(212,168,85,0.12);border-bottom:0.5px solid rgba(212,168,85,0.12)}
+.stat-item{text-align:center}
+.stat-num{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;color:var(--gold)}
+.stat-label{font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-muted);margin-top:0.3rem}
+.gallery-wall{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:0 3rem 5rem}
+.gallery-cell{
+  background:var(--mahogany);aspect-ratio:4/3;
+  display:flex;align-items:center;justify-content:center;
+  font-size:3rem;opacity:0.4;border-radius:2px;
+  transition:opacity 0.2s;cursor:pointer;
+}
+.gallery-cell:hover{opacity:0.7}
+.gallery-cell.tall{grid-row:span 2;aspect-ratio:unset}
+.gallery-cell img{width:100%;height:100%;object-fit:cover;border-radius:2px}
+
+/* ============ MENU PAGE ============ */
+.menu-hero{
+  padding:8rem 3rem 3rem;text-align:center;
+  background:radial-gradient(ellipse at center,#2e1a0d 0%,var(--espresso) 70%);
+}
+.menu-tabs{
+  display:flex;gap:0;justify-content:center;flex-wrap:wrap;
+  padding:2rem 3rem 0;border-bottom:0.5px solid rgba(212,168,85,0.15);
+  position:sticky;top:70px;z-index:10;
+  background:var(--espresso);
+}
+.menu-tab{
+  font-size:0.78rem;font-weight:500;letter-spacing:0.1em;
+  color:var(--text-muted);padding:0.85rem 1.75rem;
+  border:none;background:none;cursor:pointer;
+  border-bottom:2px solid transparent;
+  transition:color 0.2s,border-color 0.2s;margin-bottom:-0.5px;
+}
+.menu-tab.active,.menu-tab:hover{color:var(--gold);border-bottom-color:var(--gold)}
+.menu-category{display:none;padding:3rem 5rem 5rem}
+.menu-category.active{display:block}
+.menu-cat-title{
+  font-family:'Playfair Display',serif;font-size:1.8rem;
+  color:var(--white);margin-bottom:0.5rem;
+}
+.menu-cat-sub{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--caramel);margin-bottom:2.5rem}
+.menu-items{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.menu-item{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  padding:1.25rem 0;border-bottom:0.5px solid rgba(245,237,216,0.06);
+  gap:1rem;
+}
+.menu-item-info{}
+.menu-item-name{font-size:0.92rem;font-weight:500;color:var(--cream);margin-bottom:0.25rem}
+.menu-item-desc{font-size:0.75rem;line-height:1.6;color:var(--text-muted)}
+.menu-item-price{
+  font-family:'Playfair Display',serif;font-size:1rem;
+  color:var(--gold);white-space:nowrap;flex-shrink:0;padding-top:2px;
+}
+.menu-item-left{padding-left:3rem}
+
+/* ============ GALLERY PAGE ============ */
+.gallery-hero{padding:8rem 3rem 3rem;text-align:center;background:radial-gradient(ellipse at center,#2e1a0d 0%,var(--espresso) 70%)}
+.gallery-filter{display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap;padding:1.5rem}
+.filter-btn{
+  font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;
+  padding:0.5rem 1.25rem;border-radius:2px;cursor:pointer;
+  border:0.5px solid rgba(245,237,216,0.2);background:none;
+  color:var(--text-muted);transition:all 0.2s;
+}
+.filter-btn.active,.filter-btn:hover{border-color:var(--gold);color:var(--gold);background:rgba(212,168,85,0.06)}
+.gallery-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:4px;padding:1rem 2rem 5rem;
+}
+.gallery-item{
+  background:var(--mahogany);aspect-ratio:1;
+  display:flex;align-items:center;justify-content:center;
+  font-size:4rem;opacity:0.35;border-radius:2px;
+  cursor:pointer;transition:opacity 0.25s,transform 0.25s;
+  overflow:hidden;position:relative;
+}
+.gallery-item:hover{opacity:0.7;transform:scale(1.01)}
+.gallery-item.wide{grid-column:span 2;aspect-ratio:2/1}
+.gallery-item img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.gallery-label{
+  position:absolute;bottom:0;left:0;right:0;padding:1rem;
+  background:linear-gradient(transparent,rgba(21,12,6,0.85));
+  font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--cream);opacity:0;transition:opacity 0.25s;
+}
+.gallery-item:hover .gallery-label{opacity:1}
+
+/* ============ BRANCHES PAGE ============ */
+.branches-hero{padding:8rem 3rem 3rem;text-align:center;background:radial-gradient(ellipse at center,#2e1a0d 0%,var(--espresso) 70%)}
+.branches-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:2rem;padding:3rem 5rem 5rem}
+.branch-card{background:var(--roast);border:0.5px solid rgba(212,168,85,0.2);border-radius:3px;overflow:hidden}
+.branch-map{
+  height:200px;background:var(--mahogany);
+  display:flex;align-items:center;justify-content:center;
+  font-size:3rem;opacity:0.3;cursor:pointer;
+  border-bottom:0.5px solid rgba(212,168,85,0.12);
+  transition:opacity 0.2s;position:relative;
+}
+.branch-map:hover{opacity:0.6}
+.branch-map img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.branch-map-btn{
+  position:absolute;bottom:0.75rem;left:50%;transform:translateX(-50%);
+  font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;
+  background:var(--gold);color:var(--espresso);padding:0.4rem 1rem;border-radius:2px;
+  white-space:nowrap;
+}
+.branch-info{padding:1.75rem}
+.branch-tag{
+  font-size:0.6rem;letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:0.5rem;display:block;
+}
+.branch-name{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--white);margin-bottom:0.3rem}
+.branch-addr{font-size:0.8rem;color:var(--text-muted);line-height:1.6;margin-bottom:1.25rem}
+.branch-hours-title{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--caramel);margin-bottom:0.75rem}
+.branch-hours-row{display:flex;justify-content:space-between;padding:0.4rem 0;border-bottom:0.5px solid rgba(245,237,216,0.05)}
+.branch-hours-row:last-child{border-bottom:none}
+.branch-hours-day{font-size:0.75rem;color:var(--text-muted)}
+.branch-hours-time{font-size:0.75rem;color:var(--cream);font-weight:500}
+
+/* ============ CONTACT PAGE ============ */
+.contact-hero{padding:8rem 3rem 3rem;text-align:center;background:radial-gradient(ellipse at center,#2e1a0d 0%,var(--espresso) 70%)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:5rem;padding:4rem 5rem 5rem;align-items:start}
+.contact-info-title{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--white);margin-bottom:1.5rem}
+.contact-item{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.5rem}
+.contact-icon{font-size:1.2rem;min-width:2rem;padding-top:2px}
+.contact-detail{}
+.contact-detail-label{font-size:0.65rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--caramel);margin-bottom:0.3rem}
+.contact-detail-value{font-size:0.88rem;color:var(--cream);line-height:1.6}
+.contact-detail-value a{color:var(--gold);text-decoration:none}
+.social-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0.75rem;margin-top:2rem}
+.social-btn{
+  display:flex;align-items:center;gap:0.6rem;padding:0.75rem 1rem;
+  border:0.5px solid rgba(245,237,216,0.12);border-radius:2px;
+  text-decoration:none;color:var(--cream);font-size:0.78rem;
+  transition:border-color 0.2s,color 0.2s,background 0.2s;
+}
+.social-btn:hover{border-color:var(--gold);color:var(--gold);background:rgba(212,168,85,0.05)}
+.social-btn-icon{font-size:1rem}
+.contact-form{}
+.contact-form-title{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--white);margin-bottom:1.5rem}
+.form-group{margin-bottom:1.25rem}
+.form-label{display:block;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--caramel);margin-bottom:0.5rem}
+.form-input{
+  width:100%;padding:0.85rem 1rem;
+  background:var(--mahogany);border:0.5px solid rgba(245,237,216,0.12);
+  border-radius:2px;color:var(--cream);font-family:'Tajawal',sans-serif;font-size:0.88rem;
+  transition:border-color 0.2s;outline:none;
+}
+.form-input:focus{border-color:var(--gold)}
+.form-input::placeholder{color:rgba(245,237,216,0.3)}
+textarea.form-input{resize:vertical;min-height:120px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-submit{
+  width:100%;padding:1rem;font-size:0.78rem;font-weight:700;
+  letter-spacing:0.2em;background:var(--gold);color:var(--espresso);
+  border:none;border-radius:2px;cursor:pointer;
+  transition:background 0.2s,transform 0.15s;
+}
+.form-submit:hover{background:var(--caramel);transform:translateY(-1px)}
+
+/* ============ OFFERS PAGE ============ */
+.offers-hero{padding:8rem 3rem 3rem;text-align:center;background:radial-gradient(ellipse at center,#2e1a0d 0%,var(--espresso) 70%)}
+.offers-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;padding:3rem 5rem 5rem}
+.offer-card{
+  background:var(--roast);border:0.5px solid rgba(212,168,85,0.18);
+  border-radius:3px;overflow:hidden;position:relative;
+}
+.offer-badge{
+  position:absolute;top:1rem;left:1rem;
+  font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;
+  background:var(--gold);color:var(--espresso);
+  padding:0.3rem 0.8rem;border-radius:2px;font-weight:700;
+}
+.offer-top{
+  background:var(--mahogany);padding:3rem 2rem 2rem;
+  display:flex;align-items:center;justify-content:center;
+  min-height:160px;position:relative;overflow:hidden;
+}
+.offer-emoji{font-size:4rem;opacity:0.5}
+.offer-body{padding:1.75rem}
+.offer-discount{
+  font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;
+  color:var(--gold);margin-bottom:0.25rem;
+}
+.offer-title{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--white);margin-bottom:0.5rem}
+.offer-desc{font-size:0.8rem;line-height:1.7;color:var(--text-muted);margin-bottom:1.25rem}
+.offer-validity{
+  font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--caramel);padding-top:1rem;
+  border-top:0.5px solid rgba(212,168,85,0.15);
+}
+
+/* ============ REVIEWS ============ */
+.reviews-section{padding:5rem 3rem;background:var(--roast)}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;max-width:1100px;margin:0 auto}
+.review-card{background:var(--espresso);border:0.5px solid rgba(212,168,85,0.12);border-radius:3px;padding:1.75rem}
+.review-stars{color:var(--gold);font-size:0.85rem;margin-bottom:1rem;letter-spacing:0.2em}
+.review-text{font-size:0.82rem;line-height:1.8;color:var(--text-muted);margin-bottom:1.25rem;font-style:italic}
+.review-author{font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--cream);font-weight:500}
+.review-date{font-size:0.68rem;color:rgba(245,237,216,0.3);margin-top:0.2rem}
+
+/* ============ RESERVATION SECTION ============ */
+.reservation-section{
+  padding:5rem 3rem;
+  background:linear-gradient(135deg,var(--mahogany) 0%,var(--roast) 100%);
+  text-align:center;
+}
+.reservation-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);color:var(--white);margin-bottom:0.5rem}
+.reservation-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;color:var(--caramel);margin-bottom:2rem}
+.reservation-form{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:1rem;max-width:900px;margin:0 auto 1.5rem;
+}
+.res-input{
+  padding:0.85rem 1rem;
+  background:rgba(21,12,6,0.6);border:0.5px solid rgba(245,237,216,0.15);
+  border-radius:2px;color:var(--cream);font-family:'Tajawal',sans-serif;font-size:0.85rem;
+  transition:border-color 0.2s;outline:none;text-align:right;
+}
+.res-input:focus{border-color:var(--gold)}
+.res-input::placeholder{color:rgba(245,237,216,0.3)}
+
+/* ============ FOOTER ============ */
+footer{background:#0a0502;padding:4rem 5rem 2rem}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4rem;margin-bottom:3rem;padding-bottom:3rem;border-bottom:0.5px solid rgba(245,237,216,0.06)}
+.footer-brand-name{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:700;color:var(--gold);letter-spacing:0.12em;margin-bottom:0.3rem}
+.footer-brand-tag{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--caramel);font-size:0.85rem;margin-bottom:1.25rem}
+.footer-brand-text{font-size:0.78rem;line-height:1.8;color:rgba(245,237,216,0.3)}
+.footer-col-head{font-size:0.62rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--caramel);margin-bottom:1.25rem}
+.footer-col-links{list-style:none;display:flex;flex-direction:column;gap:0.75rem}
+.footer-col-links a{font-size:0.78rem;color:rgba(245,237,216,0.4);text-decoration:none;transition:color 0.2s;cursor:pointer}
+.footer-col-links a:hover{color:var(--gold)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-copy{font-size:0.7rem;color:rgba(245,237,216,0.2)}
+.footer-socials{display:flex;gap:1.5rem}
+.footer-socials a{font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(245,237,216,0.25);text-decoration:none;transition:color 0.2s;cursor:pointer}
+.footer-socials a:hover{color:var(--gold)}
+
+/* ============ COUNTDOWN ============ */
+.countdown-bar{
+  background:var(--espresso);padding:2.5rem 5rem;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2rem;
+  border-top:0.5px solid rgba(212,168,85,0.12);
+  border-bottom:0.5px solid rgba(212,168,85,0.12);
+}
+.cd-label{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;color:var(--caramel)}
+.cd-display{display:flex;align-items:center;gap:1.5rem}
+.cd-unit{text-align:center}
+.cd-num{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;color:var(--gold);display:block;line-height:1}
+.cd-text{font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;color:rgba(245,237,216,0.35);margin-top:0.3rem}
+.cd-sep{font-family:'Playfair Display',serif;font-size:2rem;color:var(--sienna);opacity:0.5;margin-top:-0.5rem}
+.cd-msg{font-size:0.78rem;color:var(--text-muted)}
+
+/* ============ ANIMATIONS ============ */
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity 0.7s ease,transform 0.7s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none}.nav-toggle{display:block}
+  .nav-links.open{
+    display:flex;flex-direction:column;gap:0;
+    position:fixed;top:60px;right:0;left:0;bottom:0;
+    background:rgba(10,5,2,0.98);padding:2rem;z-index:999;
+  }
+  .nav-links.open a{font-size:1rem;padding:1rem 0;border-bottom:0.5px solid rgba(212,168,85,0.1)}
+  .hero{flex-direction:column}.hero-right{display:none}
+  .hero-content{padding:2rem 1.5rem}
+  .about-grid,.contact-grid{grid-template-columns:1fr;gap:2rem}
+  .about-grid{padding:3rem 1.5rem}.contact-grid{padding:3rem 1.5rem}
+  .stats-row{grid-template-columns:repeat(2,1fr);padding:2rem 1.5rem}
+  .menu-category{padding:2rem 1.5rem}.menu-items{grid-template-columns:1fr}
+  .menu-item-left{padding-left:0}
+  .branches-grid{padding:2rem 1.5rem;grid-template-columns:1fr}
+  .offers-grid{padding:2rem 1.5rem}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:2rem;padding:0 1.5rem}
+  footer{padding:3rem 1.5rem 2rem}
+  .countdown-bar{padding:2rem 1.5rem}
+  .gallery-grid{padding:1rem}
+  .section{padding:4rem 1.5rem}
+  .gallery-wall{padding:0 1.5rem 3rem}
+  .reservation-section{padding:3rem 1.5rem}
+  .reservation-form{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ========== NAV ========== -->
+<nav>
+  <a class="nav-logo" href="#" onclick="showPage('home')">
+    <span class="nav-logo-main">DUE DATE</span>
+    <span class="nav-logo-sub" data-ar="Specialty Coffee" data-en="Specialty Coffee">Specialty Coffee</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#" onclick="showPage('home');closeNav()" class="active" id="nav-home" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
+    <li><a href="#" onclick="showPage('about');closeNav()" id="nav-about" data-ar="من نحن" data-en="About">من نحن</a></li>
+    <li><a href="#" onclick="showPage('menu');closeNav()" id="nav-menu" data-ar="القائمة" data-en="Menu">القائمة</a></li>
+    <li><a href="#" onclick="showPage('gallery');closeNav()" id="nav-gallery" data-ar="المعرض" data-en="Gallery">المعرض</a></li>
+    <li><a href="#" onclick="showPage('branches');closeNav()" id="nav-branches" data-ar="الفروع" data-en="Branches">الفروع</a></li>
+    <li><a href="#" onclick="showPage('offers');closeNav()" id="nav-offers" data-ar="العروض" data-en="Offers">العروض</a></li>
+    <li><a href="#" onclick="showPage('contact');closeNav()" id="nav-contact" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a></li>
+  </ul>
+  <a href="#" class="nav-order" onclick="showPage('branches');return false" data-ar="احجز طاولة ☕" data-en="Reserve a Table ☕">احجز طاولة ☕</a>
+  <button class="lang-switch" id="langSwitch" onclick="toggleLang()">EN</button>
+  <button class="nav-toggle" id="navToggle" onclick="toggleNav()" aria-label="القائمة">☰</button>
+</nav>
+
+<!-- ========== HOME PAGE ========== -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-pattern"></div>
+    <div class="hero-content">
+      <div class="hero-badge" data-ar="الراكة الجنوبية · الخبر" data-en="Southern Rakah · Khobar">الراكة الجنوبية · الخبر</div>
+      <h1 class="hero-title">
+        <span data-ar="كل كوب" data-en="Every Cup">كل كوب</span><br/>
+        <span data-ar="له موعده" data-en="Has Its Moment">له موعده</span>
+      </h1>
+      <p class="hero-sub" data-ar="مُحضَّر في اللحظة المثلى، لا قبلها ولا بعدها" data-en="Crafted at the perfect moment, never early, never late">مُحضَّر في اللحظة المثلى، لا قبلها ولا بعدها</p>
+      <p class="hero-desc" data-ar="في DUE DATE نؤمن أن القهوة الاستثنائية تبدأ من توقيت الحصاد، مروراً بتحميص يومي طازج، وصولاً إلى استخلاص مثالي يُقدَّم لك بالثانية الأنسب." data-en="At DUE DATE, we believe exceptional coffee begins with harvest timing, continues through daily fresh roasting, and ends with a perfect extraction served at exactly the right second.">في DUE DATE نؤمن أن القهوة الاستثنائية تبدأ من توقيت الحصاد، مروراً بتحميص يومي طازج، وصولاً إلى استخلاص مثالي يُقدَّم لك بالثانية الأنسب.</p>
+      <div class="hero-btns">
+        <button class="btn-gold" onclick="showPage('menu')" data-ar="استكشف القائمة" data-en="Explore Menu">استكشف القائمة</button>
+        <button class="btn-outline" onclick="showPage('about')" data-ar="قصتنا" data-en="Our Story">قصتنا</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-img-wrap">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1200&auto=format&fit=crop" alt="Specialty coffee pour"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-bar">
+    <div class="marquee-inner">
+      <span class="marquee-item" data-ar="قهوة مختصة" data-en="Specialty Coffee">قهوة مختصة <span class="m-dot"></span></span>
+      <span class="marquee-item" data-ar="تحميص يومي طازج" data-en="Fresh Daily Roast">تحميص يومي طازج <span class="m-dot"></span></span>
+      <span class="marquee-item" data-ar="بن أحادي المصدر" data-en="Single Origin Beans">بن أحادي المصدر <span class="m-dot"></span></span>
+      <span class="marquee-item" data-ar="كولد برو ٢٤ ساعة" data-en="24-Hour Cold Brew">كولد برو ٢٤ ساعة <span class="m-dot"></span></span>
+      <span class="marquee-item" data-ar="حلويات أرتيزان" data-en="Artisan Pastries">حلويات أرتيزان <span class="m-dot"></span></span>
+      <span class="marquee-item" data-ar="بور أوفر · إسبريسو · إيروبريس" data-en="Pour Over · Espresso · Aeropress">بور أوفر · إسبريسو · إيروبريس <span class="m-dot"></span></span>
+      <span class="marquee-item" data-ar="قهوة مختصة" data-en="Specialty Coffee">قهوة مختصة <span class="m-dot"></span></span>
+      <span class="marquee-item" data-ar="تحميص يومي طازج" data-en="Fresh Daily Roast">تحميص يومي طازج <span class="m-dot"></span></span>
+      <span class="marquee-item" data-ar="بن أحادي المصدر" data-en="Single Origin Beans">بن أحادي المصدر <span class="m-dot"></span></span>
+      <span class="marquee-item" data-ar="كولد برو ٢٤ ساعة" data-en="24-Hour Cold Brew">كولد برو ٢٤ ساعة <span class="m-dot"></span></span>
+      <span class="marquee-item" data-ar="حلويات أرتيزان" data-en="Artisan Pastries">حلويات أرتيزان <span class="m-dot"></span></span>
+      <span class="marquee-item" data-ar="بور أوفر · إسبريسو · إيروبريس" data-en="Pour Over · Espresso · Aeropress">بور أوفر · إسبريسو · إيروبريس <span class="m-dot"></span></span>
+    </div>
+  </div>
+
+  <!-- FEATURED DRINKS -->
+  <section class="section section-alt">
+    <div class="section-header fade-in">
+      <span class="section-eye" data-ar="أبرز مشروباتنا" data-en="Featured Drinks">أبرز مشروباتنا</span>
+      <h2 class="section-title" data-ar="المفضلة دائماً" data-en="Always a Favorite">المفضلة دائماً</h2>
+      <p class="section-sub" data-ar="اخترها زوارنا الأوفياء شهراً بعد شهر" data-en="Chosen by our loyal guests, month after month">اخترها زوارنا الأوفياء شهراً بعد شهر</p>
+    </div>
+    <div class="drinks-grid fade-in">
+      <div class="drink-card"><span class="drink-emoji">☕</span><h3 class="drink-name" data-ar="إسبريسو دابل" data-en="Double Espresso">إسبريسو دابل</h3><p class="drink-desc" data-ar="شوت مزدوج، استخلاص ٢٧ ثانية. تعبير نقي عن البن مع كريما حريرية." data-en="A double shot, 27-second extraction. A pure expression of the bean with a silky crema.">شوت مزدوج، استخلاص ٢٧ ثانية. تعبير نقي عن البن مع كريما حريرية.</p><span class="drink-price" data-ar="١٢ ريال" data-en="SAR 12">١٢ ريال</span></div>
+      <div class="drink-card"><span class="drink-emoji">🥛</span><h3 class="drink-name" data-ar="فلات وايت" data-en="Flat White">فلات وايت</h3><p class="drink-desc" data-ar="ريستريتو مع ميكروفوم مخملي — قوي، ناعم، ومتوازن تماماً." data-en="Ristretto with velvety microfoam — bold, smooth, and perfectly balanced.">ريستريتو مع ميكروفوم مخملي — قوي، ناعم، ومتوازن تماماً.</p><span class="drink-price" data-ar="١٨ ريال" data-en="SAR 18">١٨ ريال</span></div>
+      <div class="drink-card"><span class="drink-emoji">🫙</span><h3 class="drink-name" data-ar="كولد برو" data-en="Cold Brew">كولد برو</h3><p class="drink-desc" data-ar="نقع بارد لمدة ٢٤ ساعة. ناعم، حموضة منخفضة، رضا عميق." data-en="Steeped cold for 24 hours. Smooth, low acidity, deeply satisfying.">نقع بارد لمدة ٢٤ ساعة. ناعم، حموضة منخفضة، رضا عميق.</p><span class="drink-price" data-ar="٢٠ ريال" data-en="SAR 20">٢٠ ريال</span></div>
+      <div class="drink-card"><span class="drink-emoji">✨</span><h3 class="drink-name" data-ar="سيغنيتشر DD" data-en="DD Signature">سيغنيتشر DD</h3><p class="drink-desc" data-ar="توليفة إسبريسو سرية مع هيل برتقال — خاص بنا لا تجده في أي مكان آخر." data-en="A secret espresso blend with cardamom and orange — exclusively ours, found nowhere else.">توليفة إسبريسو سرية مع هيل برتقال — خاص بنا لا تجده في أي مكان آخر.</p><span class="drink-price" data-ar="٢٥ ريال" data-en="SAR 25">٢٥ ريال</span></div>
+    </div>
+    <div style="text-align:center;margin-top:3rem">
+      <button class="btn-gold" onclick="showPage('menu')" data-ar="شاهد القائمة كاملة" data-en="View Full Menu">شاهد القائمة كاملة</button>
+    </div>
+  </section>
+
+  <!-- COUNTDOWN -->
+  <div class="countdown-bar">
+    <div><p class="cd-label" data-ar="الوقت المتبقي حتى نفتح أبوابنا اليوم" data-en="Time left until we open today">الوقت المتبقي حتى نفتح أبوابنا اليوم</p></div>
+    <div class="cd-display">
+      <div class="cd-unit"><span class="cd-num" id="cdH">00</span><div class="cd-text" data-ar="ساعة" data-en="Hours">ساعة</div></div>
+      <span class="cd-sep">:</span>
+      <div class="cd-unit"><span class="cd-num" id="cdM">00</span><div class="cd-text" data-ar="دقيقة" data-en="Minutes">دقيقة</div></div>
+      <span class="cd-sep">:</span>
+      <div class="cd-unit"><span class="cd-num" id="cdS">00</span><div class="cd-text" data-ar="ثانية" data-en="Seconds">ثانية</div></div>
+    </div>
+    <p class="cd-msg" data-ar="نفتح السبت – الأربعاء الساعة ٧:٠٠ ص" data-en="We open Sat–Wed at 7:00 AM">نفتح السبت – الأربعاء الساعة ٧:٠٠ ص</p>
+  </div>
+
+  <!-- REVIEWS -->
+  <section class="reviews-section">
+    <div class="section-header fade-in">
+      <span class="section-eye" data-ar="آراء زوارنا" data-en="Guest Reviews">آراء زوارنا</span>
+      <h2 class="section-title" data-ar="ماذا قالوا عنّا" data-en="What They Said About Us">ماذا قالوا عنّا</h2>
+    </div>
+    <div class="reviews-grid fade-in">
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text" data-ar="&quot;أفضل قهوة مررت فيها بالخبر. الفلات وايت كان مثالياً، والجو هادئ ومريح جداً للشغل.&quot;" data-en="&quot;Best coffee I've had in Khobar. The flat white was perfect, and the vibe is calm and great for working.&quot;">"أفضل قهوة مررت فيها بالخبر. الفلات وايت كان مثالياً، والجو هادئ ومريح جداً للشغل."</p><div class="review-author">محمد العنزي</div><div class="review-date" data-ar="مايو ٢٠٢٥" data-en="May 2025">مايو ٢٠٢٥</div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text" data-ar="&quot;الكولد برو تاعهم شي آخر! والسيغنيتشر DD ما توقعت يكون بهذا المستوى. مكان راقي.&quot;" data-en="&quot;Their cold brew is on another level! And the DD Signature exceeded my expectations. Such a classy place.&quot;">"الكولد برو تاعهم شي آخر! والسيغنيتشر DD ما توقعت يكون بهذا المستوى. مكان راقي."</p><div class="review-author">سارة الحربي</div><div class="review-date" data-ar="أبريل ٢٠٢٥" data-en="April 2025">أبريل ٢٠٢٥</div></div>
+      <div class="review-card"><div class="review-stars">★★★★☆</div><p class="review-text" data-ar="&quot;مكان جديد على الراكة الجنوبية يستحق الزيارة. القهوة المختصة بمستوى عالي والفريق محترم.&quot;" data-en="&quot;A new spot in Southern Rakah worth visiting. The specialty coffee is top notch and the staff is professional.&quot;">"مكان جديد على الراكة الجنوبية يستحق الزيارة. القهوة المختصة بمستوى عالي والفريق محترم."</p><div class="review-author">عبدالله الشمري</div><div class="review-date" data-ar="مارس ٢٠٢٥" data-en="March 2025">مارس ٢٠٢٥</div></div>
+    </div>
+  </section>
+
+  <!-- RESERVATION CTA -->
+  <section class="reservation-section">
+    <div class="section-header fade-in">
+      <span class="section-eye" data-ar="احجز مكانك" data-en="Reserve Your Spot">احجز مكانك</span>
+      <h2 class="reservation-title" data-ar="طاولتك بتنتظرك" data-en="Your Table Awaits">طاولتك بتنتظرك</h2>
+      <p class="reservation-sub" data-ar="احجز مسبقاً وضمن تجربتك في أجواء DUE DATE" data-en="Book ahead and guarantee your DUE DATE experience">احجز مسبقاً وضمن تجربتك في أجواء DUE DATE</p>
+    </div>
+    <div class="reservation-form fade-in">
+      <input class="res-input" id="resName" type="text" data-ar-placeholder="الاسم الكامل" data-en-placeholder="Full Name" placeholder="الاسم الكامل" />
+      <input class="res-input" id="resEmail" type="email" data-ar-placeholder="البريد الإلكتروني لاستلام التأكيد" data-en-placeholder="Email for confirmation" placeholder="البريد الإلكتروني لاستلام التأكيد" />
+      <input class="res-input" id="resDate" type="date" />
+      <input class="res-input" id="resTime" type="time" placeholder="الوقت المفضل" style="direction:ltr;text-align:right" />
+      <select class="res-input" id="resGuests">
+        <option value="" data-ar="عدد الأشخاص" data-en="Number of Guests">عدد الأشخاص</option>
+        <option data-ar="١ شخص" data-en="1 Guest">١ شخص</option>
+        <option data-ar="٢ شخص" data-en="2 Guests">٢ شخص</option>
+        <option data-ar="٣-٤ أشخاص" data-en="3-4 Guests">٣-٤ أشخاص</option>
+        <option data-ar="٥-٦ أشخاص" data-en="5-6 Guests">٥-٦ أشخاص</option>
+        <option data-ar="٧+ أشخاص" data-en="7+ Guests">٧+ أشخاص</option>
+      </select>
+    </div>
+    <!-- Reservation status message -->
+    <div id="resMsg" style="display:none;margin-bottom:1rem;padding:0.75rem 1.5rem;border-radius:2px;font-size:0.85rem;font-weight:500;letter-spacing:0.05em;"></div>
+    <button class="btn-gold" id="resBtnHome" onclick="submitReservation()" data-ar="تأكيد الحجز" data-en="Confirm Reservation">تأكيد الحجز</button>
+  </section>
+
+</div><!-- /home -->
+
+<!-- ========== ABOUT PAGE ========== -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <div>
+      <span class="section-eye" data-ar="من نحن" data-en="About Us">من نحن</span>
+      <h1 class="about-hero-title" data-ar="قصة DUE DATE" data-en="The DUE DATE Story">قصة DUE DATE</h1>
+      <p class="hero-sub" data-ar="ولدنا من هوس واحد: التوقيت المثالي" data-en="Born from one obsession: perfect timing">ولدنا من هوس واحد: التوقيت المثالي</p>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-item"><div class="stat-num" data-ar="٢٠٢٤" data-en="2024">٢٠٢٤</div><div class="stat-label" data-ar="سنة التأسيس" data-en="Year Founded">سنة التأسيس</div></div>
+    <div class="stat-item"><div class="stat-num" data-ar="٧+" data-en="7+">٧+</div><div class="stat-label" data-ar="أصول البن" data-en="Bean Origins">أصول البن</div></div>
+    <div class="stat-item"><div class="stat-num" data-ar="٤٨س" data-en="48h">٤٨س</div><div class="stat-label" data-ar="أقصى وقت من التحميص للكوب" data-en="Max Time from Roast to Cup">أقصى وقت من التحميص للكوب</div></div>
+    <div class="stat-item"><div class="stat-num" data-ar="٩٤°" data-en="94°">٩٤°</div><div class="stat-label" data-ar="درجة الحرارة الدقيقة للتحضير" data-en="Precise Brewing Temperature">درجة الحرارة الدقيقة للتحضير</div></div>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-story-text fade-in">
+      <span class="section-eye" data-ar="قصتنا" data-en="Our Story">قصتنا</span>
+      <h2 class="section-title" style="text-align:right" data-ar="بدأت القصة بسؤال بسيط" data-en="It Started With a Simple Question">بدأت القصة بسؤال بسيط</h2>
+      <p data-ar="لماذا كل القهوة تبدو متشابهة؟" data-en="Why does all coffee taste the same?">لماذا كل القهوة تبدو متشابهة؟</p>
+      <p data-ar="في الراكة الجنوبية بالخبر، قرر مؤسسو DUE DATE أن يجيبوا على هذا السؤال بطريقة مختلفة. ليس بالعثور على وصفة سرية، بل بفهم أعمق لعامل كان الجميع يتجاهله: التوقيت." data-en="In Southern Rakah, Khobar, the founders of DUE DATE decided to answer this question differently. Not by finding a secret recipe, but through a deeper understanding of a factor everyone overlooked: timing.">في الراكة الجنوبية بالخبر، قرر مؤسسو DUE DATE أن يجيبوا على هذا السؤال بطريقة مختلفة. ليس بالعثور على وصفة سرية، بل بفهم أعمق لعامل كان الجميع يتجاهله: التوقيت.</p>
+      <p data-ar="من تاريخ الحصاد في المزرعة، إلى يوم التحميص، إلى الثواني الدقيقة للاستخلاص — كل لحظة تحمل وعداً. مهمتنا هي أن نكون دائماً في الموعد المحدد." data-en="From the harvest date on the farm, to the day of roasting, to the precise seconds of extraction — every moment carries a promise. Our mission is to always be right on time.">من تاريخ الحصاد في المزرعة، إلى يوم التحميص، إلى الثواني الدقيقة للاستخلاص — كل لحظة تحمل وعداً. مهمتنا هي أن نكون دائماً في الموعد المحدد.</p>
+      <p data-ar="اليوم، أصبحنا من أبرز وجهات القهوة المختصة في المنطقة الشرقية، ولا نزال نتبع نفس المبدأ: القهوة الاستثنائية تستحق التوقيت الاستثنائي." data-en="Today, we've become one of the leading specialty coffee destinations in the Eastern Province, and we still follow the same principle: exceptional coffee deserves exceptional timing.">اليوم، أصبحنا من أبرز وجهات القهوة المختصة في المنطقة الشرقية، ولا نزال نتبع نفس المبدأ: القهوة الاستثنائية تستحق التوقيت الاستثنائي.</p>
+    </div>
+    <div class="fade-in">
+      <div class="values-grid">
+        <div class="value-card"><span class="value-icon">🌱</span><h3 class="value-title" data-ar="الاستدامة" data-en="Sustainability">الاستدامة</h3><p class="value-text" data-ar="نتعاون مع مزارع تتبع ممارسات زراعية مسؤولة وتدفع أجوراً عادلة للمزارعين." data-en="We partner with farms that follow responsible agricultural practices and pay farmers fair wages.">نتعاون مع مزارع تتبع ممارسات زراعية مسؤولة وتدفع أجوراً عادلة للمزارعين.</p></div>
+        <div class="value-card"><span class="value-icon">⏱️</span><h3 class="value-title" data-ar="الدقة" data-en="Precision">الدقة</h3><p class="value-text" data-ar="كل شوت إسبريسو يُضبط بالثانية، وكل بور أوفر يُكيل بالغرام الدقيق." data-en="Every espresso shot is timed to the second, and every pour over is measured to the precise gram.">كل شوت إسبريسو يُضبط بالثانية، وكل بور أوفر يُكيل بالغرام الدقيق.</p></div>
+        <div class="value-card"><span class="value-icon">🫘</span><h3 class="value-title" data-ar="الجودة" data-en="Quality">الجودة</h3><p class="value-text" data-ar="نختار فقط البن الذي يحصل على ٨٥+ نقطة في تقييم Q-Grader." data-en="We only select beans that score 85+ points in Q-Grader evaluation.">نختار فقط البن الذي يحصل على ٨٥+ نقطة في تقييم Q-Grader.</p></div>
+        <div class="value-card"><span class="value-icon">🤝</span><h3 class="value-title" data-ar="المجتمع" data-en="Community">المجتمع</h3><p class="value-text" data-ar="نؤمن أن المقهى مكان لبناء العلاقات والأفكار وليس فقط لشرب القهوة." data-en="We believe a café is a place to build relationships and ideas, not just to drink coffee.">نؤمن أن المقهى مكان لبناء العلاقات والأفكار وليس فقط لشرب القهوة.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALLERY WALL IN ABOUT -->
+  <section class="section section-alt">
+    <div class="section-header fade-in">
+      <span class="section-eye" data-ar="المكان" data-en="The Space">المكان</span>
+      <h2 class="section-title" data-ar="أجواء DUE DATE" data-en="The DUE DATE Atmosphere">أجواء DUE DATE</h2>
+    </div>
+    <div class="gallery-wall fade-in">
+      <div class="gallery-cell tall"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=800&auto=format&fit=crop" alt="Coffee shop interior"/></div>
+      <div class="gallery-cell"><img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?q=80&w=600&auto=format&fit=crop" alt="Coffee beans"/></div>
+      <div class="gallery-cell"><img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=600&auto=format&fit=crop" alt="Latte art"/></div>
+      <div class="gallery-cell"><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?q=80&w=600&auto=format&fit=crop" alt="Pastry"/></div>
+      <div class="gallery-cell"><img src="https://images.unsplash.com/photo-1572286258217-215cf8e667ec?q=80&w=600&auto=format&fit=crop" alt="Cappuccino"/></div>
+    </div>
+  </section>
+</div><!-- /about -->
+
+<!-- ========== MENU PAGE ========== -->
+<div class="page" id="page-menu">
+  <div class="menu-hero">
+    <span class="section-eye" data-ar="القائمة الكاملة" data-en="Full Menu">القائمة الكاملة</span>
+    <h1 class="section-title" data-ar="كل ما يجعل يومك أجمل" data-en="Everything That Makes Your Day">كل ما يجعل يومك أجمل</h1>
+    <p class="section-sub" data-ar="مُحضَّر بدقة، مُقدَّم باهتمام" data-en="Crafted with precision, served with care">مُحضَّر بدقة، مُقدَّم باهتمام</p>
+  </div>
+
+  <div class="menu-tabs">
+    <button class="menu-tab active" onclick="showMenuCat('hot',this)" data-ar="☕ القهوة الساخنة" data-en="☕ Hot Coffee">☕ القهوة الساخنة</button>
+    <button class="menu-tab" onclick="showMenuCat('cold',this)" data-ar="🧊 القهوة الباردة" data-en="🧊 Cold Coffee">🧊 القهوة الباردة</button>
+    <button class="menu-tab" onclick="showMenuCat('tea',this)" data-ar="🍵 الشاي والمشروبات" data-en="🍵 Tea & Drinks">🍵 الشاي والمشروبات</button>
+    <button class="menu-tab" onclick="showMenuCat('sweets',this)" data-ar="🍰 الحلويات" data-en="🍰 Pastries">🍰 الحلويات</button>
+  </div>
+
+  <div class="menu-category active" id="cat-hot">
+    <h2 class="menu-cat-title" data-ar="القهوة الساخنة" data-en="Hot Coffee">القهوة الساخنة</h2>
+    <p class="menu-cat-sub" data-ar="مستخلصة بدقة على درجة ٩٤ درجة مئوية" data-en="Precisely extracted at 94°C">مستخلصة بدقة على درجة ٩٤ درجة مئوية</p>
+    <div class="menu-items">
+      <div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name" data-ar="إسبريسو" data-en="Espresso">إسبريسو</div><div class="menu-item-desc" data-ar="شوت مزدوج، استخلاص ٢٧ ثانية" data-en="Double shot, 27-second extraction">شوت مزدوج، استخلاص ٢٧ ثانية</div></div><div class="menu-item-price" data-ar="١٢ ريال" data-en="SAR 12">١٢ ريال</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name" data-ar="أمريكانو" data-en="Americano">أمريكانو</div><div class="menu-item-desc" data-ar="إسبريسو مع ماء ساخن — نظيف وعميق" data-en="Espresso with hot water — clean and deep">إسبريسو مع ماء ساخن — نظيف وعميق</div></div><div class="menu-item-price" data-ar="١٤ ريال" data-en="SAR 14">١٤ ريال</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name" data-ar="فلات وايت" data-en="Flat White">فلات وايت</div><div class="menu-item-desc" data-ar="ريستريتو مع ميكروفوم مخملي" data-en="Ristretto with velvety microfoam">ريستريتو مع ميكروفوم مخملي</div></div><div class="menu-item-price" data-ar="١٨ ريال" data-en="SAR 18">١٨ ريال</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name" data-ar="لاتيه" data-en="Latte">لاتيه</div><div class="menu-item-desc" data-ar="إسبريسو ناعم مع حليب منتفخ" data-en="Smooth espresso with steamed milk">إسبريسو ناعم مع حليب منتفخ</div></div><div class="menu-item-price" data-ar="١٨ ريال" data-en="SAR 18">١٨ ريال</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name" data-ar="كابتشينو" data-en="Cappuccino">كابتشينو</div><div class="menu-item-desc" data-ar="توازن كلاسيكي بين الإسبريسو والرغوة" data-en="Classic balance of espresso and foam">توازن كلاسيكي بين الإسبريسو والرغوة</div></div><div class="menu-item-price" data-ar="١٦ ريال" data-en="SAR 16">١٦ ريال</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name" data-ar="كورتادو" data-en="Cortado">كورتادو</div><div class="menu-item-desc" data-ar="إسبريسو مع حليب بنسبة ١:١" data-en="Espresso with milk in a 1:1 ratio">إسبريسو مع حليب بنسبة ١:١</div></div><div class="menu-item-price" data-ar="١٥ ريال" data-en="SAR 15">١٥ ريال</div></div>
+      </div>
+      <div class="menu-item-left">
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name" data-ar="ماكياتو" data-en="Macchiato">ماكياتو</div><div class="menu-item-desc" data-ar="إسبريسو بلمسة حليب — قوي وشهي" data-en="Espresso with a touch of milk — bold and delicious">إسبريسو بلمسة حليب — قوي وشهي</div></div><div class="menu-item-price" data-ar="١٤ ريال" data-en="SAR 14">١٤ ريال</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name" data-ar="بور أوفر" data-en="Pour Over">بور أوفر</div><div class="menu-item-desc" data-ar="بن أحادي المصدر، يُسكب باليد" data-en="Single origin beans, hand poured">بن أحادي المصدر، يُسكب باليد</div></div><div class="menu-item-price" data-ar="٢٢ ريال" data-en="SAR 22">٢٢ ريال</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name" data-ar="موكا" data-en="Mocha">موكا</div><div class="menu-item-desc" data-ar="إسبريسو مع شوكولاتة داكنة وحليب" data-en="Espresso with dark chocolate and milk">إسبريسو مع شوكولاتة داكنة وحليب</div></div><div class="menu-item-price" data-ar="٢٠ ريال" data-en="SAR 20">٢٠ ريال</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name" data-ar="هيل كافيه" data-en="Cardamom Latte">هيل كافيه</div><div class="menu-item-desc" data-ar="إسبريسو مع هيل مطحون طازج" data-en="Espresso with freshly ground cardamom">إسبريسو مع هيل مطحون طازج</div></div><div class="menu-item-price" data-ar="١٦ ريال" data-en="SAR 16">١٦ ريال</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name" data-ar="سيغنيتشر DD ☆" data-en="DD Signature ☆">سيغنيتشر DD ☆</div><div class="menu-item-desc" data-ar="توليفتنا السرية — هيل وبرتقال وإسبريسو" data-en="Our secret blend — cardamom, orange, and espresso">توليفتنا السرية — هيل وبرتقال وإسبريسو</div></div><div class="menu-item-price" data-ar="٢٥ ريال" data-en="SAR 25">٢٥ ريال</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name" data-ar="قهوة السعودي" data-en="Saudi Coffee">قهوة السعودي</div><div class="menu-item-desc" data-ar="قهوة عربية أصيلة بالزعفران والهيل" data-en="Authentic Arabic coffee with saffron and cardamom">قهوة عربية أصيلة بالزعفران والهيل</div></div><div class="menu-item-price" data-ar="١٢ ريال" data-en="SAR 12">١٢ ريال</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-category" id="cat-cold">
+    <h2 class="menu-cat-title" data-ar="القهوة الباردة" data-en="Cold Coffee">القهوة الباردة</h2>
+    <p class="menu-cat-sub" data-ar="مُبرَّدة بعناية، مُحضَّرة بشغف" data-en="Carefully chilled, made with passion">مُبرَّدة بعناية، مُحضَّرة بشغف</p>
+    <div class="menu-items">
+      <div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name" data-ar="كولد برو" data-en="Cold Brew">كولد برو</div><div class="menu-item-desc" data-ar="نقع بارد ٢٤ ساعة — ناعم وخفيف الحموضة" data-en="24-hour cold steep — smooth, low acidity">نقع بارد ٢٤ ساعة — ناعم وخفيف الحموضة</div></div><div class="menu-item-price" data-ar="٢٠ ريال" data-en="SAR 20">٢٠ ريال</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name" data-ar="آيسد لاتيه" data-en="Iced Latte">آيسد لاتيه</div><div class="menu-item-desc" data-ar="إسبريسو على ثلج مع حليب كامل الدسم" data-en="Espresso over ice with whole milk">إسبريسو على ثلج مع حليب كامل الدسم</div></div><div class="menu-item-price" data-ar="٢٠ ريال" data-en="SAR 20">٢٠ ريال</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name" data-ar="آيسد أمريكانو" data-en="Iced Americano">آيسد أمريكانو</div><div class="menu-item-desc" data-ar="إسبريسو بارد نظيف وقوي" data-en="Cold, clean, and bold espresso">إسبريسو بارد نظيف وقوي</div></div><div class="menu-item-price" data-ar="١٦ ريال" data-en="SAR 16">١٦ ريال</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name" data-ar="إسبريسو توني" data-en="Espresso Tonic">إسبريسو توني</div><div class="menu-item-desc" data-ar="إسبريسو مع ماء الصودا — منعش ومركز" data-en="Espresso with tonic water — refreshing and intense">إسبريسو مع ماء الصودا — منعش ومركز</div></div><div class="menu-item-price" data-ar="٢٢ ريال" data-en="SAR 22">٢٢ ريال</div></div>
+      </div>
+      <div class="menu-item-left">
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name" data-ar="كولد برو توني" data-en="Cold Brew Tonic">كولد برو توني</div><div class="menu-item-desc" data-ar="كولد برو مع صودا وليمون — ترند الصيف" data-en="Cold brew with tonic and lemon — summer's trend">كولد برو مع صودا وليمون — ترند الصيف</div></div><div class="menu-item-price" data-ar="٢٤ ريال" data-en="SAR 24">٢٤ ريال</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name" data-ar="آيسد موكا" data-en="Iced Mocha">آيسد موكا</div><div class="menu-item-desc" data-ar="إسبريسو بارد مع شوكولاتة وحليب" data-en="Cold espresso with chocolate and milk">إسبريسو بارد مع شوكولاتة وحليب</div></div><div class="menu-item-price" data-ar="٢٢ ريال" data-en="SAR 22">٢٢ ريال</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name" data-ar="نيترو كولد برو" data-en="Nitro Cold Brew">نيترو كولد برو</div><div class="menu-item-desc" data-ar="كولد برو بالنيتروجين — كريمي كالجعة" data-en="Nitrogen-infused cold brew — creamy like a stout">كولد برو بالنيتروجين — كريمي كالجعة</div></div><div class="menu-item-price" data-ar="٢٦ ريال" data-en="SAR 26">٢٦ ريال</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name" data-ar="سيغنيتشر آيسد DD ☆" data-en="Iced DD Signature ☆">سيغنيتشر آيسد DD ☆</div><div class="menu-item-desc" data-ar="نسخة باردة من توليفتنا السرية" data-en="The cold version of our secret blend">نسخة باردة من توليفتنا السرية</div></div><div class="menu-item-price" data-ar="٢٦ ريال" data-en="SAR 26">٢٦ ريال</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-category" id="cat-tea">
+    <h2 class="menu-cat-title" data-ar="الشاي والمشروبات" data-en="Tea & Drinks">الشاي والمشروبات</h2>
+    <p class="menu-cat-sub" data-ar="لمن يختار التنوع" data-en="For those who choose variety">لمن يختار التنوع</p>
+    <div class="menu-items">
+      <div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name" data-ar="شاي إنجليزي" data-en="English Tea">شاي إنجليزي</div><div class="menu-item-desc" data-ar="أوراق شاي سيلاني مع حليب دافئ" data-en="Ceylon tea leaves with warm milk">أوراق شاي سيلاني مع حليب دافئ</div></div><div class="menu-item-price" data-ar="١٢ ريال" data-en="SAR 12">١٢ ريال</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name" data-ar="شاي مغربي" data-en="Moroccan Tea">شاي مغربي</div><div class="menu-item-desc" data-ar="شاي أخضر مع نعناع طازج" data-en="Green tea with fresh mint">شاي أخضر مع نعناع طازج</div></div><div class="menu-item-price" data-ar="١٢ ريال" data-en="SAR 12">١٢ ريال</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name" data-ar="شاي بالهيل" data-en="Cardamom Tea">شاي بالهيل</div><div class="menu-item-desc" data-ar="شاي عربي بهيل وزعفران" data-en="Arabic tea with cardamom and saffron">شاي عربي بهيل وزعفران</div></div><div class="menu-item-price" data-ar="١٢ ريال" data-en="SAR 12">١٢ ريال</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name" data-ar="ماتشا لاتيه" data-en="Matcha Latte">ماتشا لاتيه</div><div class="menu-item-desc" data-ar="ماتشا يابانية مع حليب كامل" data-en="Japanese matcha with whole milk">ماتشا يابانية مع حليب كامل</div></div><div class="menu-item-price" data-ar="٢٠ ريال" data-en="SAR 20">٢٠ ريال</div></div>
+      </div>
+      <div class="menu-item-left">
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name" data-ar="كركديه بارد" data-en="Iced Hibiscus">كركديه بارد</div><div class="menu-item-desc" data-ar="كركديه طبيعي مع ليمون وعسل" data-en="Natural hibiscus with lemon and honey">كركديه طبيعي مع ليمون وعسل</div></div><div class="menu-item-price" data-ar="١٥ ريال" data-en="SAR 15">١٥ ريال</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name" data-ar="شوكولاتة ساخنة" data-en="Hot Chocolate">شوكولاتة ساخنة</div><div class="menu-item-desc" data-ar="شوكولاتة بلجيكية داكنة مع حليب" data-en="Belgian dark chocolate with milk">شوكولاتة بلجيكية داكنة مع حليب</div></div><div class="menu-item-price" data-ar="١٨ ريال" data-en="SAR 18">١٨ ريال</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name" data-ar="ليمون مياه" data-en="Lemon Mint">ليمون مياه</div><div class="menu-item-desc" data-ar="عصير ليمون طازج مع نعناع" data-en="Fresh lemon juice with mint">عصير ليمون طازج مع نعناع</div></div><div class="menu-item-price" data-ar="١٢ ريال" data-en="SAR 12">١٢ ريال</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-category" id="cat-sweets">
+    <h2 class="menu-cat-title" data-ar="الحلويات الأرتيزان" data-en="Artisan Pastries">الحلويات الأرتيزان</h2>
+    <p class="menu-cat-sub" data-ar="تُحضَّر يومياً في مطبخنا" data-en="Made fresh daily in our kitchen">تُحضَّر يومياً في مطبخنا</p>
+    <div class="menu-items">
+      <div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name" data-ar="تشيز كيك نيويورك" data-en="New York Cheesecake">تشيز كيك نيويورك</div><div class="menu-item-desc" data-ar="كريمي وثقيل بالطريقة الكلاسيكية" data-en="Creamy and rich, classic style">كريمي وثقيل بالطريقة الكلاسيكية</div></div><div class="menu-item-price" data-ar="٢٢ ريال" data-en="SAR 22">٢٢ ريال</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name" data-ar="تيراميسو" data-en="Tiramisu">تيراميسو</div><div class="menu-item-desc" data-ar="طبقات من بسكويت اليدو والمسكربوني" data-en="Layers of ladyfingers and mascarpone">طبقات من بسكويت اليدو والمسكربوني</div></div><div class="menu-item-price" data-ar="٢٢ ريال" data-en="SAR 22">٢٢ ريال</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name" data-ar="كرواسان زبدة" data-en="Butter Croissant">كرواسان زبدة</div><div class="menu-item-desc" data-ar="طازج كل صباح، هش من الخارج ناعم من الداخل" data-en="Fresh every morning, crispy outside, soft inside">طازج كل صباح، هش من الخارج ناعم من الداخل</div></div><div class="menu-item-price" data-ar="١٢ ريال" data-en="SAR 12">١٢ ريال</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name" data-ar="براوني شوكولاتة" data-en="Chocolate Brownie">براوني شوكولاتة</div><div class="menu-item-desc" data-ar="غني، طري، مع آيس كريم فانيليا" data-en="Rich, fudgy, with vanilla ice cream">غني، طري، مع آيس كريم فانيليا</div></div><div class="menu-item-price" data-ar="١٨ ريال" data-en="SAR 18">١٨ ريال</div></div>
+      </div>
+      <div class="menu-item-left">
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name" data-ar="كوكيز بن وشوكولاتة" data-en="Coffee Chocolate Cookies">كوكيز بن وشوكولاتة</div><div class="menu-item-desc" data-ar="كوكيز خاصة بنا بمسحوق القهوة" data-en="Our special cookies with coffee powder">كوكيز خاصة بنا بمسحوق القهوة</div></div><div class="menu-item-price" data-ar="١٠ ريال" data-en="SAR 10">١٠ ريال</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name" data-ar="سينامون رول" data-en="Cinnamon Roll">سينامون رول</div><div class="menu-item-desc" data-ar="لولبي الدارسين مع كريمة الجبن" data-en="Cinnamon swirl with cream cheese frosting">لولبي الدارسين مع كريمة الجبن</div></div><div class="menu-item-price" data-ar="١٦ ريال" data-en="SAR 16">١٦ ريال</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name" data-ar="كنافة بالقشطة" data-en="Knafeh with Cream">كنافة بالقشطة</div><div class="menu-item-desc" data-ar="لمستنا السعودية المميزة" data-en="Our special Saudi touch">لمستنا السعودية المميزة</div></div><div class="menu-item-price" data-ar="١٨ ريال" data-en="SAR 18">١٨ ريال</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name" data-ar="مافن القهوة" data-en="Coffee Muffin">مافن القهوة</div><div class="menu-item-desc" data-ar="مافن بالإسبريسو وشوكولاتة البيضاء" data-en="Espresso muffin with white chocolate">مافن بالإسبريسو وشوكولاتة البيضاء</div></div><div class="menu-item-price" data-ar="١٢ ريال" data-en="SAR 12">١٢ ريال</div></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /menu -->
+
+<!-- ========== GALLERY PAGE ========== -->
+<div class="page" id="page-gallery">
+  <div class="gallery-hero">
+    <span class="section-eye" data-ar="المعرض" data-en="Gallery">المعرض</span>
+    <h1 class="section-title" data-ar="صور من DUE DATE" data-en="Photos from DUE DATE">صور من DUE DATE</h1>
+    <p class="section-sub" data-ar="لحظات تستحق أن تُشارَك" data-en="Moments worth sharing">لحظات تستحق أن تُشارَك</p>
+  </div>
+  <div class="gallery-filter">
+    <button class="filter-btn active" onclick="filterGallery('all',this)" data-ar="الكل" data-en="All">الكل</button>
+    <button class="filter-btn" onclick="filterGallery('place',this)" data-ar="المكان" data-en="The Space">المكان</button>
+    <button class="filter-btn" onclick="filterGallery('drinks',this)" data-ar="المشروبات" data-en="Drinks">المشروبات</button>
+    <button class="filter-btn" onclick="filterGallery('sweets',this)" data-ar="الحلويات" data-en="Pastries">الحلويات</button>
+  </div>
+  <div class="gallery-grid" id="galleryGrid">
+    <div class="gallery-item wide" data-cat="place"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=1200&auto=format&fit=crop" alt="Main seating area"/><div class="gallery-label" data-ar="الجلسة الرئيسية" data-en="Main Seating Area">الجلسة الرئيسية</div></div>
+    <div class="gallery-item" data-cat="drinks"><img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?q=80&w=700&auto=format&fit=crop" alt="Ethiopian beans"/><div class="gallery-label" data-ar="بن إثيوبي" data-en="Ethiopian Beans">بن إثيوبي</div></div>
+    <div class="gallery-item" data-cat="drinks"><img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=700&auto=format&fit=crop" alt="Flat white"/><div class="gallery-label" data-ar="فلات وايت" data-en="Flat White">فلات وايت</div></div>
+    <div class="gallery-item" data-cat="sweets"><img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?q=80&w=700&auto=format&fit=crop" alt="Tiramisu"/><div class="gallery-label" data-ar="تيراميسو" data-en="Tiramisu">تيراميسو</div></div>
+    <div class="gallery-item" data-cat="place"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=700&auto=format&fit=crop" alt="The bar"/><div class="gallery-label" data-ar="البار" data-en="The Bar">البار</div></div>
+    <div class="gallery-item" data-cat="drinks"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?q=80&w=700&auto=format&fit=crop" alt="Cold brew"/><div class="gallery-label" data-ar="كولد برو" data-en="Cold Brew">كولد برو</div></div>
+    <div class="gallery-item wide" data-cat="sweets"><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?q=80&w=1200&auto=format&fit=crop" alt="Morning pastries"/><div class="gallery-label" data-ar="حلويات الصباح" data-en="Morning Pastries">حلويات الصباح</div></div>
+    <div class="gallery-item" data-cat="place"><img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?q=80&w=700&auto=format&fit=crop" alt="Outdoor seating"/><div class="gallery-label" data-ar="الجلسة الخارجية" data-en="Outdoor Seating">الجلسة الخارجية</div></div>
+    <div class="gallery-item" data-cat="drinks"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?q=80&w=700&auto=format&fit=crop" alt="Pour over"/><div class="gallery-label" data-ar="بور أوفر" data-en="Pour Over">بور أوفر</div></div>
+  </div>
+</div><!-- /gallery -->
+
+<!-- ========== BRANCHES PAGE ========== -->
+<div class="page" id="page-branches">
+  <div class="branches-hero">
+    <span class="section-eye" data-ar="فروعنا" data-en="Our Branches">فروعنا</span>
+    <h1 class="section-title" data-ar="نحن قريبون منك" data-en="We're Close to You">نحن قريبون منك</h1>
+    <p class="section-sub" data-ar="اعثر على أقرب فرع DUE DATE إليك" data-en="Find the nearest DUE DATE branch to you">اعثر على أقرب فرع DUE DATE إليك</p>
+  </div>
+  <div class="branches-grid">
+
+    <div class="branch-card">
+      <div class="branch-map" onclick="window.open('https://www.google.com/maps/place/DUE+DATE/@26.3538543,50.2036092,17z/data=!3m1!4b1!4m6!3m5!1s0x3e49ef00718d39c1:0x43610964d51e25c3!8m2!3d26.3538543!4d50.2036092!16s%2Fg%2F11vyrg2yjy!18m1!1e1','_blank')">
+        <img src="https://staticmap.openstreetmap.de/staticmap.php?center=26.3538543,50.2036092&zoom=16&size=600x400&markers=26.3538543,50.2036092,red-pushpin" alt="موقع الفرع على الخريطة" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','📍')"/>
+        <div class="branch-map-btn" data-ar="افتح في خرائط جوجل" data-en="Open in Google Maps">افتح في خرائط جوجل</div>
+      </div>
+      <div class="branch-info">
+        <span class="branch-tag" data-ar="الفرع الرئيسي" data-en="Main Branch">الفرع الرئيسي</span>
+        <h3 class="branch-name" data-ar="الراكة الجنوبية — الخبر" data-en="Southern Rakah — Khobar">الراكة الجنوبية — الخبر</h3>
+        <p class="branch-addr" data-ar="الراكة الجنوبية، الخبر<br/>المنطقة الشرقية، المملكة العربية السعودية" data-en="Southern Rakah, Khobar<br/>Eastern Province, Saudi Arabia">الراكة الجنوبية، الخبر<br/>المنطقة الشرقية، المملكة العربية السعودية</p>
+        <p class="branch-hours-title" data-ar="ساعات العمل" data-en="Working Hours">ساعات العمل</p>
+        <div class="branch-hours-row"><span class="branch-hours-day" data-ar="السبت – الأربعاء" data-en="Sat – Wed">السبت – الأربعاء</span><span class="branch-hours-time" data-ar="٧:٠٠ ص – ١١:٠٠ م" data-en="7:00 AM – 11:00 PM">٧:٠٠ ص – ١١:٠٠ م</span></div>
+        <div class="branch-hours-row"><span class="branch-hours-day" data-ar="الخميس" data-en="Thursday">الخميس</span><span class="branch-hours-time" data-ar="٧:٠٠ ص – ١٢:٠٠ ص" data-en="7:00 AM – 12:00 AM">٧:٠٠ ص – ١٢:٠٠ ص</span></div>
+        <div class="branch-hours-row"><span class="branch-hours-day" data-ar="الجمعة" data-en="Friday">الجمعة</span><span class="branch-hours-time" data-ar="١:٠٠ م – ١٢:٠٠ ص" data-en="1:00 PM – 12:00 AM">١:٠٠ م – ١٢:٠٠ ص</span></div>
+      </div>
+    </div>
+
+    <div class="branch-card">
+      <div class="branch-map" data-ar="🔜" data-en="🔜">🔜<div class="branch-map-btn" data-ar="قريباً" data-en="Coming Soon">قريباً</div></div>
+      <div class="branch-info">
+        <span class="branch-tag" data-ar="افتتاح قريب" data-en="Opening Soon">افتتاح قريب</span>
+        <h3 class="branch-name" data-ar="حي العليا — الخبر" data-en="Al Olaya — Khobar">حي العليا — الخبر</h3>
+        <p class="branch-addr" data-ar="شارع الأمير تركي بن عبدالعزيز<br/>الخبر الشمالية، المنطقة الشرقية" data-en="Prince Turki bin Abdulaziz Street<br/>North Khobar, Eastern Province">شارع الأمير تركي بن عبدالعزيز<br/>الخبر الشمالية، المنطقة الشرقية</p>
+        <p class="branch-hours-title" data-ar="ساعات العمل المتوقعة" data-en="Expected Working Hours">ساعات العمل المتوقعة</p>
+        <div class="branch-hours-row"><span class="branch-hours-day" data-ar="يومياً" data-en="Daily">يومياً</span><span class="branch-hours-time" data-ar="٧:٠٠ ص – ١١:٠٠ م" data-en="7:00 AM – 11:00 PM">٧:٠٠ ص – ١١:٠٠ م</span></div>
+        <div class="branch-hours-row"><span class="branch-hours-day" data-ar="الجمعة" data-en="Friday">الجمعة</span><span class="branch-hours-time" data-ar="١:٠٠ م – ١٢:٠٠ ص" data-en="1:00 PM – 12:00 AM">١:٠٠ م – ١٢:٠٠ ص</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RESERVATION IN BRANCHES -->
+  <section class="reservation-section" style="padding-top:3rem">
+    <span class="section-eye" data-ar="حجز الطاولات" data-en="Table Reservations">حجز الطاولات</span>
+    <h2 class="reservation-title" data-ar="احجز طاولتك الآن" data-en="Reserve Your Table Now">احجز طاولتك الآن</h2>
+    <p class="reservation-sub" data-ar="ضمن مكانك قبل الوصول" data-en="Secure your spot before you arrive">ضمن مكانك قبل الوصول</p>
+    <div class="reservation-form" style="margin-top:2rem">
+      <input class="res-input" id="brName" type="text" data-ar-placeholder="الاسم الكامل" data-en-placeholder="Full Name" placeholder="الاسم الكامل"/>
+      <input class="res-input" id="brEmail" type="email" data-ar-placeholder="البريد الإلكتروني لاستلام التأكيد" data-en-placeholder="Email for confirmation" placeholder="البريد الإلكتروني لاستلام التأكيد"/>
+      <input class="res-input" id="brDate" type="date"/>
+      <input class="res-input" id="brTime" type="time" style="direction:ltr;text-align:right"/>
+      <select class="res-input" id="brGuests">
+        <option value="" data-ar="عدد الأشخاص" data-en="Number of Guests">عدد الأشخاص</option>
+        <option data-ar="١-٢" data-en="1-2">١-٢</option>
+        <option data-ar="٣-٤" data-en="3-4">٣-٤</option>
+        <option data-ar="٥-٦" data-en="5-6">٥-٦</option>
+        <option data-ar="أكثر" data-en="More">أكثر</option>
+      </select>
+      <select class="res-input" id="brBranch">
+        <option value="" data-ar="الفرع" data-en="Branch">الفرع</option>
+        <option data-ar="الراكة الجنوبية" data-en="Southern Rakah">الراكة الجنوبية</option>
+        <option data-ar="حي العليا (قريباً)" data-en="Al Olaya (Coming Soon)">حي العليا (قريباً)</option>
+      </select>
+    </div>
+    <div id="brMsg" style="display:none;margin:1rem auto;max-width:700px;padding:0.75rem 1.5rem;border-radius:2px;font-size:0.85rem;font-weight:500;letter-spacing:0.05em;"></div>
+    <button class="btn-gold" id="resBtnBranch" onclick="submitBranchReservation()" data-ar="تأكيد الحجز" data-en="Confirm Reservation">تأكيد الحجز</button>
+  </section>
+</div><!-- /branches -->
+
+<!-- ========== OFFERS PAGE ========== -->
+<div class="page" id="page-offers">
+  <div class="offers-hero">
+    <span class="section-eye" data-ar="العروض" data-en="Offers">العروض</span>
+    <h1 class="section-title" data-ar="عروض لا تفوّت" data-en="Offers You Can't Miss">عروض لا تفوّت</h1>
+    <p class="section-sub" data-ar="خصومات موسمية واحتفالية طوال العام" data-en="Seasonal and special discounts all year round">خصومات موسمية واحتفالية طوال العام</p>
+  </div>
+  <div class="offers-grid">
+    <div class="offer-card">
+      <div class="offer-badge" data-ar="ساري الآن" data-en="Active Now">ساري الآن</div>
+      <div class="offer-top"><span class="offer-emoji">☕</span></div>
+      <div class="offer-body">
+        <div class="offer-discount" data-ar="٢٠٪" data-en="20%">٢٠٪</div>
+        <h3 class="offer-title" data-ar="عرض الصباح الباكر" data-en="Early Morning Offer">عرض الصباح الباكر</h3>
+        <p class="offer-desc" data-ar="خصم ٢٠٪ على أي مشروب ساخن من ٧ إلى ٩ صباحاً من السبت إلى الأربعاء. ابدأ يومك بالموعد المثالي." data-en="20% off any hot drink from 7 to 9 AM, Saturday through Wednesday. Start your day right on time.">خصم ٢٠٪ على أي مشروب ساخن من ٧ إلى ٩ صباحاً من السبت إلى الأربعاء. ابدأ يومك بالموعد المثالي.</p>
+        <div class="offer-validity" data-ar="⏰ يومياً ٧:٠٠ – ٩:٠٠ ص" data-en="⏰ Daily 7:00 – 9:00 AM">⏰ يومياً ٧:٠٠ – ٩:٠٠ ص</div>
+      </div>
+    </div>
+    <div class="offer-card">
+      <div class="offer-badge" data-ar="موسمي" data-en="Seasonal">موسمي</div>
+      <div class="offer-top"><span class="offer-emoji">🧊</span></div>
+      <div class="offer-body">
+        <div class="offer-discount" data-ar="٢+١" data-en="2+1">٢+١</div>
+        <h3 class="offer-title" data-ar="صيف البارد" data-en="Cool Summer">صيف البارد</h3>
+        <p class="offer-desc" data-ar="اشترِ مشروبَين بارديَّين واحصل على الثالث مجاناً. العرض سارٍ طوال أشهر الصيف على جميع المشروبات الباردة." data-en="Buy two cold drinks and get the third free. Valid all summer long on all cold beverages.">اشترِ مشروبَين بارديَّين واحصل على الثالث مجاناً. العرض سارٍ طوال أشهر الصيف على جميع المشروبات الباردة.</p>
+        <div class="offer-validity" data-ar="📅 يونيو – سبتمبر ٢٠٢٥" data-en="📅 June – September 2025">📅 يونيو – سبتمبر ٢٠٢٥</div>
+      </div>
+    </div>
+    <div class="offer-card">
+      <div class="offer-badge" data-ar="طلاب" data-en="Students">طلاب</div>
+      <div class="offer-top"><span class="offer-emoji">🎓</span></div>
+      <div class="offer-body">
+        <div class="offer-discount" data-ar="١٥٪" data-en="15%">١٥٪</div>
+        <h3 class="offer-title" data-ar="خصم الطلاب" data-en="Student Discount">خصم الطلاب</h3>
+        <p class="offer-desc" data-ar="خصم ١٥٪ دائم لطلاب الجامعات بإبراز بطاقة الطالب. لأن الدراسة تستحق قهوة أفضل." data-en="A permanent 15% discount for university students with a valid student ID. Because studying deserves better coffee.">خصم ١٥٪ دائم لطلاب الجامعات بإبراز بطاقة الطالب. لأن الدراسة تستحق قهوة أفضل.</p>
+        <div class="offer-validity" data-ar="🎓 طوال العام مع بطاقة الطالب" data-en="🎓 All year with student ID">🎓 طوال العام مع بطاقة الطالب</div>
+      </div>
+    </div>
+    <div class="offer-card">
+      <div class="offer-badge" data-ar="مجموعات" data-en="Groups">مجموعات</div>
+      <div class="offer-top"><span class="offer-emoji">👥</span></div>
+      <div class="offer-body">
+        <div class="offer-discount" data-ar="١٠٪" data-en="10%">١٠٪</div>
+        <h3 class="offer-title" data-ar="عرض المجموعات" data-en="Group Offer">عرض المجموعات</h3>
+        <p class="offer-desc" data-ar="خصم ١٠٪ للطلبات التي تزيد عن ٥ أكواب في طلب واحد. مثالي للاجتماعات والتجمعات." data-en="10% off orders of more than 5 cups in a single order. Perfect for meetings and gatherings.">خصم ١٠٪ للطلبات التي تزيد عن ٥ أكواب في طلب واحد. مثالي للاجتماعات والتجمعات.</p>
+        <div class="offer-validity" data-ar="👥 لطلبات ٥+ أكواب" data-en="👥 For orders of 5+ cups">👥 لطلبات ٥+ أكواب</div>
+      </div>
+    </div>
+    <div class="offer-card">
+      <div class="offer-badge" data-ar="برنامج الولاء" data-en="Loyalty Program">برنامج الولاء</div>
+      <div class="offer-top"><span class="offer-emoji">⭐</span></div>
+      <div class="offer-body">
+        <div class="offer-discount" data-ar="كوب مجاني" data-en="Free Cup">كوب مجاني</div>
+        <h3 class="offer-title" data-ar="بطاقة الولاء" data-en="Loyalty Card">بطاقة الولاء</h3>
+        <p class="offer-desc" data-ar="اجمع ١٠ ختمات واحصل على كوبك المفضل مجاناً. كلما زرتنا أكثر كلما حصلت على أكثر." data-en="Collect 10 stamps and get your favorite cup free. The more you visit, the more you get.">اجمع ١٠ ختمات واحصل على كوبك المفضل مجاناً. كلما زرتنا أكثر كلما حصلت على أكثر.</p>
+        <div class="offer-validity" data-ar="⭐ ١٠ زيارات = كوب مجاني" data-en="⭐ 10 visits = free cup">⭐ ١٠ زيارات = كوب مجاني</div>
+      </div>
+    </div>
+    <div class="offer-card">
+      <div class="offer-badge" data-ar="موسم المطر" data-en="Rainy Season">موسم المطر</div>
+      <div class="offer-top"><span class="offer-emoji">🌧️</span></div>
+      <div class="offer-body">
+        <div class="offer-discount" data-ar="٢٥٪" data-en="25%">٢٥٪</div>
+        <h3 class="offer-title" data-ar="أيام المطر الدافئة" data-en="Warm Rainy Days">أيام المطر الدافئة</h3>
+        <p class="offer-desc" data-ar="في أي يوم تمطر فيه الخبر، احصل على خصم ٢٥٪ على المشروبات الساخنة. القهوة والمطر توليفة مثالية." data-en="On any rainy day in Khobar, get 25% off hot drinks. Coffee and rain — a perfect combination.">في أي يوم تمطر فيه الخبر، احصل على خصم ٢٥٪ على المشروبات الساخنة. القهوة والمطر توليفة مثالية.</p>
+        <div class="offer-validity" data-ar="🌧️ في أيام الأمطار فقط" data-en="🌧️ Rainy days only">🌧️ في أيام الأمطار فقط</div>
+      </div>
+    </div>
+  </div>
+</div><!-- /offers -->
+
+<!-- ========== CONTACT PAGE ========== -->
+<div class="page" id="page-contact">
+  <div class="contact-hero">
+    <span class="section-eye" data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</span>
+    <h1 class="section-title" data-ar="نسمعك دائماً" data-en="We're Always Listening">نسمعك دائماً</h1>
+    <p class="section-sub" data-ar="أي استفسار، اقتراح أو ملاحظة — نحن هنا" data-en="Any question, suggestion, or feedback — we're here">أي استفسار، اقتراح أو ملاحظة — نحن هنا</p>
+  </div>
+  <div class="contact-grid">
+    <div>
+      <h2 class="contact-info-title" data-ar="معلومات التواصل" data-en="Contact Information">معلومات التواصل</h2>
+      <div class="contact-item">
+        <span class="contact-icon">📞</span>
+        <div class="contact-detail">
+          <div class="contact-detail-label" data-ar="رقم الهاتف" data-en="Phone Number">رقم الهاتف</div>
+          <div class="contact-detail-value"><a href="tel:+966500000000">+٩٦٦ ٥٠ ٠٠٠ ٠٠٠٠</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">✉️</span>
+        <div class="contact-detail">
+          <div class="contact-detail-label" data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</div>
+          <div class="contact-detail-value"><a href="mailto:hello@duedatecoffee.sa">hello@duedatecoffee.sa</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">📍</span>
+        <div class="contact-detail">
+          <div class="contact-detail-label" data-ar="الموقع" data-en="Location">الموقع</div>
+          <div class="contact-detail-value" data-ar="الراكة الجنوبية، الخبر<br/>المنطقة الشرقية ٣٤٢٢٦" data-en="Southern Rakah, Khobar<br/>Eastern Province 34226">الراكة الجنوبية، الخبر<br/>المنطقة الشرقية ٣٤٢٢٦</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">🕐</span>
+        <div class="contact-detail">
+          <div class="contact-detail-label" data-ar="ساعات العمل" data-en="Working Hours">ساعات العمل</div>
+          <div class="contact-detail-value" data-ar="السبت – الأربعاء: ٧ص – ١١م<br/>الخميس: ٧ص – ١٢ص<br/>الجمعة: ١م – ١٢ص" data-en="Sat – Wed: 7AM – 11PM<br/>Thursday: 7AM – 12AM<br/>Friday: 1PM – 12AM">السبت – الأربعاء: ٧ص – ١١م<br/>الخميس: ٧ص – ١٢ص<br/>الجمعة: ١م – ١٢ص</div>
+        </div>
+      </div>
+      <div class="social-grid">
+        <a class="social-btn" href="https://www.instagram.com/duedateco" target="_blank" rel="noopener"><span class="social-btn-icon">📸</span><span data-ar="انستغرام" data-en="Instagram">انستغرام</span></a>
+        <a class="social-btn" href="https://wa.me/966507581815" target="_blank" rel="noopener"><span class="social-btn-icon">💬</span><span data-ar="واتساب" data-en="WhatsApp">واتساب</span></a>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h2 class="contact-form-title" data-ar="أرسل لنا رسالة" data-en="Send Us a Message">أرسل لنا رسالة</h2>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label" data-ar="الاسم" data-en="Name">الاسم</label><input class="form-input" type="text" data-ar-placeholder="اسمك الكريم" data-en-placeholder="Your name" placeholder="اسمك الكريم"/></div>
+        <div class="form-group"><label class="form-label" data-ar="رقم الجوال" data-en="Phone Number">رقم الجوال</label><input class="form-input" type="tel" data-ar-placeholder="+٩٦٦ ٥X XXX XXXX" data-en-placeholder="+966 5X XXX XXXX" placeholder="+٩٦٦ ٥X XXX XXXX"/></div>
+      </div>
+      <div class="form-group"><label class="form-label" data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</label><input class="form-input" type="email" placeholder="example@email.com"/></div>
+      <div class="form-group"><label class="form-label" data-ar="الموضوع" data-en="Subject">الموضوع</label>
+        <select class="form-input">
+          <option value="" data-ar="اختر الموضوع" data-en="Choose a subject">اختر الموضوع</option>
+          <option data-ar="استفسار عام" data-en="General Inquiry">استفسار عام</option>
+          <option data-ar="حجز طاولة" data-en="Table Reservation">حجز طاولة</option>
+          <option data-ar="طلب خاص أو فعالية" data-en="Special Request or Event">طلب خاص أو فعالية</option>
+          <option data-ar="اقتراح أو ملاحظة" data-en="Suggestion or Feedback">اقتراح أو ملاحظة</option>
+          <option data-ar="شكوى" data-en="Complaint">شكوى</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label" data-ar="الرسالة" data-en="Message">الرسالة</label><textarea class="form-input" data-ar-placeholder="اكتب رسالتك هنا..." data-en-placeholder="Write your message here..." placeholder="اكتب رسالتك هنا..."></textarea></div>
+      <button class="form-submit" onclick="alert(currentLang==='ar'?'شكراً لتواصلك معنا! سنرد خلال ٢٤ ساعة ☕':'Thank you for reaching out! We will respond within 24 hours ☕')" data-ar="إرسال الرسالة" data-en="Send Message">إرسال الرسالة</button>
+    </div>
+  </div>
+</div><!-- /contact -->
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">DUE DATE</div>
+      <div class="footer-brand-tag" data-ar="مُحضَّر في اللحظة المثلى." data-en="Crafted at the perfect moment.">مُحضَّر في اللحظة المثلى.</div>
+      <p class="footer-brand-text" data-ar="قهوة مختصة تُحمَّص طازجة وتُقدَّم بدقة. كل كوب موعده محسوب، وكل زيارة تستحق وقتك." data-en="Specialty coffee, freshly roasted and precisely served. Every cup has its moment, and every visit is worth your time.">قهوة مختصة تُحمَّص طازجة وتُقدَّم بدقة. كل كوب موعده محسوب، وكل زيارة تستحق وقتك.</p>
+    </div>
+    <div>
+      <p class="footer-col-head" data-ar="التنقل" data-en="Navigation">التنقل</p>
+      <ul class="footer-col-links">
+        <li><a onclick="showPage('home')" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
+        <li><a onclick="showPage('about')" data-ar="من نحن" data-en="About">من نحن</a></li>
+        <li><a onclick="showPage('menu')" data-ar="القائمة" data-en="Menu">القائمة</a></li>
+        <li><a onclick="showPage('gallery')" data-ar="المعرض" data-en="Gallery">المعرض</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-head" data-ar="المزيد" data-en="More">المزيد</p>
+      <ul class="footer-col-links">
+        <li><a onclick="showPage('branches')" data-ar="الفروع" data-en="Branches">الفروع</a></li>
+        <li><a onclick="showPage('offers')" data-ar="العروض" data-en="Offers">العروض</a></li>
+        <li><a onclick="showPage('contact')" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a></li>
+        <li><a onclick="showPage('branches')" data-ar="حجز طاولة" data-en="Reserve a Table">حجز طاولة</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-head" data-ar="تابعنا" data-en="Follow Us">تابعنا</p>
+      <ul class="footer-col-links">
+        <li><a href="https://www.instagram.com/duedateco" target="_blank" rel="noopener" data-ar="انستغرام" data-en="Instagram">انستغرام</a></li>
+        <li><a href="https://wa.me/966507581815" target="_blank" rel="noopener" data-ar="واتساب" data-en="WhatsApp">واتساب</a></li>
+        <li><a href="#" data-ar="تويتر / X" data-en="Twitter / X">تويتر / X</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy" data-ar="© ٢٠٢٤ DUE DATE Coffee. جميع الحقوق محفوظة." data-en="© 2024 DUE DATE Coffee. All rights reserved.">© ٢٠٢٤ DUE DATE Coffee. جميع الحقوق محفوظة.</span>
+    <div class="footer-socials">
+      <a href="https://www.instagram.com/duedateco" target="_blank" rel="noopener" data-ar="انستغرام" data-en="Instagram">انستغرام</a>
+      <a href="https://wa.me/966507581815" target="_blank" rel="noopener" data-ar="واتساب" data-en="WhatsApp">واتساب</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// LANGUAGE TOGGLE
+let currentLang = 'ar';
+function toggleLang(){
+  currentLang = currentLang === 'ar' ? 'en' : 'ar';
+  applyLang();
+}
+function applyLang(){
+  const isAr = currentLang === 'ar';
+  document.documentElement.lang = isAr ? 'ar' : 'en';
+  document.getElementById('langSwitch').textContent = isAr ? 'EN' : 'AR';
+  document.body.style.fontFamily = isAr ? "'Tajawal',sans-serif" : "'Cormorant Garamond','Playfair Display',serif";
+
+  document.querySelectorAll('[data-ar]').forEach(el=>{
+    const val = isAr ? el.getAttribute('data-ar') : el.getAttribute('data-en');
+    if(val !== null) el.innerHTML = val;
+  });
+  document.querySelectorAll('[data-ar-placeholder]').forEach(el=>{
+    const val = isAr ? el.getAttribute('data-ar-placeholder') : el.getAttribute('data-en-placeholder');
+    if(val !== null) el.setAttribute('placeholder', val);
+  });
+}
+
+// PAGE NAVIGATION
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  const t=document.getElementById('nav-'+id);
+  if(t)t.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  // trigger fade-ins
+  setTimeout(()=>{
+    document.querySelectorAll('.fade-in').forEach(el=>{
+      const r=el.getBoundingClientRect();
+      if(r.top<window.innerHeight)el.classList.add('visible');
+    });
+  },100);
+}
+
+// NAV TOGGLE
+function toggleNav(){
+  document.getElementById('navLinks').classList.toggle('open');
+}
+function closeNav(){
+  document.getElementById('navLinks').classList.remove('open');
+}
+
+// MENU TABS
+function showMenuCat(cat,btn){
+  document.querySelectorAll('.menu-category').forEach(c=>c.classList.remove('active'));
+  document.querySelectorAll('.menu-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('cat-'+cat).classList.add('active');
+  btn.classList.add('active');
+}
+
+// GALLERY FILTER
+function filterGallery(cat,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.gallery-item').forEach(item=>{
+    if(cat==='all'||item.dataset.cat===cat){
+      item.style.display='flex';
+    }else{
+      item.style.display='none';
+    }
+  });
+}
+
+// COUNTDOWN
+function updateCountdown(){
+  const now=new Date();
+  const target=new Date();
+  const day=now.getDay();// 0=Sun,5=Fri
+  if(day===5){target.setHours(13,0,0,0)}else{target.setHours(7,0,0,0)}
+  if(now>=target)target.setDate(target.getDate()+1);
+  const diff=target-now;
+  const h=Math.floor(diff/3600000);
+  const m=Math.floor((diff%3600000)/60000);
+  const s=Math.floor((diff%60000)/1000);
+  document.getElementById('cdH').textContent=String(h).padStart(2,'0');
+  document.getElementById('cdM').textContent=String(m).padStart(2,'0');
+  document.getElementById('cdS').textContent=String(s).padStart(2,'0');
+}
+updateCountdown();setInterval(updateCountdown,1000);
+
+// SCROLL REVEAL
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:0.12});
+document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+
+// ═══════════════════════════════════════════════════════════════
+//  إرسال حجز عبر Web3Forms
+//  — إيميل للمقهى بتفاصيل الحجز
+//  — إيميل تأكيد تلقائي للعميل (Auto Reply)
+// ═══════════════════════════════════════════════════════════════
+async function sendConfirmationEmail({ name, email, dateFormatted, timeFormatted, guests, branch }) {
+
+  // ── قالب إيميل التأكيد الذي يصل للعميل (Auto Reply Message) ──
+  const autoReplyMsg =
+`مرحباً ${name}،
+
+يسعدنا تأكيد حجزك في DUE DATE Coffee ☕
+
+─────────────────────────
+  تفاصيل حجزك
+─────────────────────────
+  📅 التاريخ   : ${dateFormatted}
+  ⏰ الوقت     : ${timeFormatted}
+  👥 الأشخاص  : ${guests}${branch ? `\n  📍 الفرع     : ${branch}` : ''}
+─────────────────────────
+
+طاولتك بتنتظرك في الموعد المحدد — تماماً كما نحب.
+
+لأي تعديل أو إلغاء، تواصل معنا:
+  واتساب : wa.me/966507581815
+  انستغرام: instagram.com/duedateco
+  إيميل  : hello@duedatecoffee.sa
+
+DUE DATE Coffee — الراكة الجنوبية، الخبر`;
+
+  // ── بيانات النموذج المُرسلة لـ Web3Forms ──
+  const payload = {
+    access_key          : W3F_ACCESS_KEY,
+
+    // ← الإيميل الذي يصل لصاحب المقهى
+    subject             : `☕ حجز جديد — ${name} | ${dateFormatted} ${timeFormatted}`,
+    from_name           : name,
+    email               : email,
+    'الاسم'             : name,
+    'البريد الإلكتروني' : email,
+    'التاريخ'           : dateFormatted,
+    'الوقت'             : timeFormatted,
+    'عدد الأشخاص'       : guests,
+    ...(branch ? { 'الفرع': branch } : {}),
+
+    // ← إيميل التأكيد التلقائي للعميل (Auto Reply)
+    replyto             : email,
+    autoresponse        : 'true',
+    autoresponse_subject: `✅ تأكيد حجزك في DUE DATE — ${dateFormatted}`,
+    autoresponse_message: autoReplyMsg,
+
+    botcheck            : false,
+  };
+
+  const res  = await fetch('https://api.web3forms.com/submit', {
+    method : 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body   : JSON.stringify(payload),
+  });
+
+  const data = await res.json();
+  if (!data.success) throw new Error(data.message || `HTTP ${res.status}`);
+  return true;
+}
+
+// ─── أداة مشتركة لعرض الرسائل ───
+function showResMsg(el, type, text){
+  el.style.display = 'block';
+  if(type === 'error'){
+    el.style.background = 'rgba(180,40,40,0.18)';
+    el.style.border     = '0.5px solid rgba(220,80,80,0.35)';
+    el.style.color      = '#f5a0a0';
+  } else {
+    el.style.background = 'rgba(212,168,85,0.12)';
+    el.style.border     = '0.5px solid rgba(212,168,85,0.4)';
+    el.style.color      = 'var(--gold)';
+  }
+  el.textContent = text;
+}
+
+// ─── دالة مشتركة لمعالجة النموذج ───
+async function handleReservation({ fields, btnId, msgId, clearIds }) {
+  const isAr  = currentLang === 'ar';
+  const msgEl = document.getElementById(msgId);
+  const btn   = document.getElementById(btnId);
+
+  const { name, email, date, time, guests, branch } = fields;
+
+  if (!name || !email || !date || !time || !guests) {
+    showResMsg(msgEl,'error', isAr ? '⚠️ يرجى تعبئة جميع الحقول.' : '⚠️ Please fill all fields.');
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showResMsg(msgEl,'error', isAr ? '⚠️ يرجى إدخال بريد إلكتروني صحيح.' : '⚠️ Invalid email address.');
+    return;
+  }
+
+  // إذا لم يُضف Access Key — افتح شاشة الإعداد أولاً
+  if (!W3F_ACCESS_KEY || W3F_ACCESS_KEY === 'YOUR_ACCESS_KEY') {
+    window._pendingReservation = () => handleReservation({ fields, btnId, msgId, clearIds });
+    document.getElementById('w3fSetup').style.display = 'flex';
+    return;
+  }
+
+  btn.disabled    = true;
+  btn.textContent = isAr ? 'جاري الإرسال...' : 'Sending...';
+
+  const dateFormatted = new Date(date).toLocaleDateString(isAr ? 'ar-SA' : 'en-US',
+    { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+  const [hh, mm]   = time.split(':');
+  const h          = parseInt(hh);
+  const ampm       = h >= 12 ? (isAr ? 'م' : 'PM') : (isAr ? 'ص' : 'AM');
+  const timeFormatted = `${h % 12 || 12}:${mm} ${ampm}`;
+
+  try {
+    await sendConfirmationEmail({ name, email, dateFormatted, timeFormatted, guests, branch });
+    showResMsg(msgEl,'success',
+      isAr
+        ? `✅ تم تأكيد حجزك ليوم ${dateFormatted} الساعة ${timeFormatted}! راجع بريدك الإلكتروني ☕`
+        : `✅ Confirmed for ${dateFormatted} at ${timeFormatted}! Check your email ☕`
+    );
+    clearIds.forEach(id => { const el = document.getElementById(id); if(el) el.value=''; });
+  } catch(err) {
+    console.warn('Web3Forms error:', err);
+    // مسح المفتاح الخاطئ وفتح شاشة الإعداد
+    localStorage.removeItem('w3f_key');
+    W3F_ACCESS_KEY = '';
+    showResMsg(msgEl,'error',
+      isAr ? '⚠️ المفتاح غير صحيح — يرجى إدخال Access Key الصحيح'
+           : '⚠️ Invalid key — please enter the correct Access Key'
+    );
+    setTimeout(() => {
+      document.getElementById('w3fSetup').style.display = 'flex';
+    }, 1500);
+  } finally {
+    btn.disabled    = false;
+    btn.textContent = isAr ? 'تأكيد الحجز' : 'Confirm Reservation';
+    setTimeout(() => { msgEl.style.display = 'none'; }, 9000);
+  }
+}
+
+// ─── نموذج الصفحة الرئيسية ───
+function submitReservation(){
+  handleReservation({
+    fields: {
+      name:   document.getElementById('resName')?.value.trim(),
+      email:  document.getElementById('resEmail')?.value.trim(),
+      date:   document.getElementById('resDate')?.value,
+      time:   document.getElementById('resTime')?.value,
+      guests: document.getElementById('resGuests')?.value,
+      branch: ''
+    },
+    btnId:    'resBtnHome',
+    msgId:    'resMsg',
+    clearIds: ['resName','resEmail','resDate','resTime','resGuests']
+  });
+}
+
+// ─── نموذج صفحة الفروع ───
+function submitBranchReservation(){
+  handleReservation({
+    fields: {
+      name:   document.getElementById('brName')?.value.trim(),
+      email:  document.getElementById('brEmail')?.value.trim(),
+      date:   document.getElementById('brDate')?.value,
+      time:   document.getElementById('brTime')?.value,
+      guests: document.getElementById('brGuests')?.value,
+      branch: document.getElementById('brBranch')?.value
+    },
+    btnId:    'resBtnBranch',
+    msgId:    'brMsg',
+    clearIds: ['brName','brEmail','brDate','brTime','brGuests','brBranch']
+  });
+}
+</script>
+
+<!-- ═══ W3F SETUP OVERLAY ═══ -->
+<div id="w3fSetup" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(10,5,2,0.97);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:24px">
+  <div style="background:#1f1008;border:1px solid rgba(212,168,85,0.3);border-radius:8px;max-width:480px;width:100%;padding:40px 36px;text-align:center">
+    <p style="font-size:11px;letter-spacing:5px;color:#b87333;margin:0 0 12px">إعداد خدمة الإيميل</p>
+    <h2 style="font-size:22px;font-weight:700;color:#f5edd8;margin:0 0 10px">Web3Forms Access Key</h2>
+    <p style="font-size:13px;color:rgba(245,237,216,0.45);line-height:1.9;margin:0 0 8px">للحصول على مفتاحك المجاني:</p>
+    <p style="margin:0 0 24px">
+      <a href="https://web3forms.com" target="_blank"
+        style="display:inline-block;padding:8px 20px;border:1px solid rgba(212,168,85,0.4);border-radius:4px;color:#d4a855;text-decoration:none;font-size:13px;font-weight:600;letter-spacing:1px">
+        ← اذهب إلى web3forms.com
+      </a>
+    </p>
+    <p style="font-size:12px;color:rgba(245,237,216,0.35);margin:0 0 20px;line-height:1.8">
+      أدخل إيميل المقهى ← اضغط <strong style="color:#d4a855">Create Access Key</strong><br/>
+      ستصلك رسالة بالمفتاح — انسخه وألصقه هنا:
+    </p>
+    <input id="w3fKeyInput" type="text" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+      style="width:100%;box-sizing:border-box;background:#2e1a0d;border:1px solid rgba(212,168,85,0.35);border-radius:4px;padding:14px 16px;font-size:13px;color:#f5edd8;font-family:monospace;letter-spacing:1px;outline:none;direction:ltr;margin-bottom:10px"/>
+    <p id="w3fKeyErr" style="display:none;font-size:12px;color:#f5a0a0;margin:0 0 12px">⚠️ يرجى إدخال مفتاح صحيح</p>
+    <button onclick="saveW3FKey()"
+      style="width:100%;background:linear-gradient(135deg,#d4a855,#b87333);border:none;border-radius:4px;padding:14px;font-size:14px;font-weight:700;color:#0a0502;cursor:pointer;letter-spacing:2px;margin-bottom:12px">
+      حفظ وتفعيل الخدمة ✓
+    </button>
+    <p style="font-size:11px;color:rgba(245,237,216,0.2);margin:0">يُحفظ المفتاح تلقائياً ولن تحتاج لإعادة إدخاله</p>
+  </div>
+</div>
+
+<script>
+function saveW3FKey(){
+  const val = document.getElementById('w3fKeyInput').value.trim();
+  const errEl = document.getElementById('w3fKeyErr');
+  if(!val || val.length < 10){
+    errEl.style.display = 'block';
+    return;
+  }
+  errEl.style.display = 'none';
+  W3F_ACCESS_KEY = val;
+  localStorage.setItem('w3f_key', val);
+  document.getElementById('w3fSetup').style.display = 'none';
+  if(window._pendingReservation){ window._pendingReservation(); window._pendingReservation = null; }
+}
+// السماح بالحفظ بضغط Enter
+document.addEventListener('DOMContentLoaded', function(){
+  const inp = document.getElementById('w3fKeyInput');
+  if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') saveW3FKey(); });
+});
+</script>
+
+</html>
